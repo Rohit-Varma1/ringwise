@@ -1,0 +1,17 @@
+.gradle/
+.idea/
+build/
+**/build/
+local.properties
+*.iml
+*.hprof
+.DS_Store
+*.keystore
+*.jks
+*.apk
+__pycache__/
+firebase-tests/node_modules/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+.wrangler/

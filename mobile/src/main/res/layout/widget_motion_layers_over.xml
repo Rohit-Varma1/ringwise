@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The alive designs' moving parts over the words: Lantern's swinging lamp and its light, Clear water's and Fogged glass's drops and beads. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_motion_over"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone">
+
+    <!-- One group per design under a switcher (see widget_motion_layers); child 0 shows nothing. -->
+    <ViewFlipper
+        android:id="@+id/widget_motion_over_pick"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/widget_motion_over_none"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Lantern: the swinging lamp and its light. -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_lantern"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_lamp"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_lamp"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="multiply"
+            android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Fogged glass: beads slipping down the streak and the runners in the open fog (under the drop). -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_fog_over"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_fog_beads_short"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_fog_beads_short"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_fog_beads_long"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_fog_beads_long"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_fog_runner_left"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_fog_runner_left"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_fog_runner_middle"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_fog_runner_middle"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_fog_runner_right"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_fog_runner_right"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Wisp: the front ribbon, one view per pace. -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_wisp_front"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_wisp_front_calm"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_wisp_front_calm"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_wisp_front_brisk"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_wisp_front_brisk"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_wisp_front_urgent"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_wisp_front_urgent"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+        </FrameLayout>
+    </ViewFlipper>
+
+    <!-- Clear water and Fogged glass: the drop (the light it focuses tinted, over the drop as drawn), its beads and
+         the rings on the pool. Shared by both designs, so outside the switcher, over Fogged glass's beads. -->
+    <FrameLayout
+        android:id="@+id/widget_motion_g_water"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_water_ripple"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_water_ripple"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_water_bead_short"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_water_bead_short"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_water_bead_long"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_water_bead_long"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_water_shade"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_water_shade"
+            android:indeterminateOnly="true"
+            android:visibility="visible" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_water_tint"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_water_tint"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="visible" />
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Undo cue, Still: the chip fills with the alarm's colour and nothing moves. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <ImageView
+        android:id="@+id/widget_undo_fill"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_undo_fill" />
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_arrow_pop"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="center"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_check_pop">
+
+        <ImageView
+            android:id="@+id/widget_undo_arrow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_undo" />
+    </ViewFlipper>
+</FrameLayout>

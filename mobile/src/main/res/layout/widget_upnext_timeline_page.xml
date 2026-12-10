@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up Next's Timeline design for one alarm: a rail from "now" down through the alarm on show and
+     the ones after it. The rail is drawn by the renderer behind the content; the alarm's icon sits
+     on it, and each later alarm is a dot on it beside its row. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 12dp wide, centred on the rail column's 22dp line, so each page's picture stays small. -->
+    <ImageView
+        android:id="@+id/widget_timeline_rail"
+        android:layout_width="12dp"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="16dp"
+        android:importantForAccessibility="no"
+        android:scaleType="matrix" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- "now · 10:31 AM", kept current by the launcher itself. Tapping it opens Ringwise. -->
+        <LinearLayout
+            android:id="@+id/widget_timeline_now"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="44dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="google-sans-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="@string/widget_timeline_now"
+                android:textColor="#94FFFFFF"
+                android:textSize="10sp" />
+
+            <TextClock
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="google-sans-medium"
+                android:format12Hour="h:mm a"
+                android:format24Hour="HH:mm"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#94FFFFFF"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/widget_timeline_card_slot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" />
+
+        <TextView
+            android:id="@+id/widget_timeline_gap"
+            android:layout_width="match_parent"
+            android:layout_height="14dp"
+            android:fontFamily="google-sans-medium"
+            android:gravity="center_vertical"
+            android:maxLines="1"
+            android:paddingLeft="44dp"
+            android:textColor="#73FFFFFF"
+            android:textSize="9.5sp" />
+
+        <LinearLayout
+            android:id="@+id/widget_timeline_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+</FrameLayout>

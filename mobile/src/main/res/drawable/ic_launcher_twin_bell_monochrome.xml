@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon "twin bell" themed (monochrome) layer. Drawn centred on 0,0 at half scale inside the 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:translateX="54"
+        android:translateY="54">
+        <group>
+            <clip-path android:pathData="M-130,-130 L130,-130 L130,130 L-130,130 Z M42,6 a42,42 0 1,0 -84,0 a42,42 0 1,0 84,0 Z" />
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M-46,-32 a16,16 0 1,1 32,0 a16,16 0 1,1 -32,0 Z" />
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M14,-32 a16,16 0 1,1 32,0 a16,16 0 1,1 -32,0 Z" />
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M-5,-50 L5,-50 A3,3 0 0,1 8,-47 L8,-46 A3,3 0 0,1 5,-43 L-5,-43 A3,3 0 0,1 -8,-46 L-8,-47 A3,3 0 0,1 -5,-50 Z" />
+            <path
+                android:pathData="M0,-44 L0,-34"
+                android:strokeColor="#FFFFFFFF"
+                android:strokeLineCap="round"
+                android:strokeLineJoin="round"
+                android:strokeWidth="7" />
+        </group>
+        <path
+            android:pathData="M-26,40 L-36,54"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="7" />
+        <path
+            android:pathData="M26,40 L36,54"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="7" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M-42,6 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0 Z M-34,6 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0 Z" />
+        <path
+            android:pathData="M0,6 L0,-16"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5" />
+        <path
+            android:pathData="M0,6 L16,14"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M-4,6 a4,4 0 1,1 8,0 a4,4 0 1,1 -8,0 Z" />
+    </group>
+</vector>

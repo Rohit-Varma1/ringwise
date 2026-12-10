@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lantern: a cord, a shade, a bulb and its cone of light, all in one group that swings about the cord's top. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="218dp" android:height="201dp" android:viewportWidth="218" android:viewportHeight="201">
+    <group android:name="swing" android:pivotX="109" android:pivotY="-4" android:rotation="0">
+        <path android:pathData="M97,56 L121,56 L279,290 L-61,290 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="109" android:startY="56" android:endX="109" android:endY="260">
+                    <item android:offset="0" android:color="#A6FFFFFF" />
+                    <item android:offset="0.5" android:color="#38FFFFFF" />
+                    <item android:offset="1" android:color="#00FFFFFF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M79,62 a30,30 0 1,0 60,0 a30,30 0 1,0 -60,0">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="radial" android:centerX="109" android:centerY="62" android:gradientRadius="30">
+                    <item android:offset="0" android:color="#B3FFFFFF" />
+                    <item android:offset="1" android:color="#00FFFFFF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M109,-4 L109,40" android:strokeColor="#73FFFFFF" android:strokeWidth="1.4" />
+        <path android:fillColor="#FF2A2D36" android:pathData="M103,40 L115,40 L126,56 L92,56 Z" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M104,59 a5,4 0 1,0 10,0 a5,4 0 1,0 -10,0" />
+    </group>
+</vector>

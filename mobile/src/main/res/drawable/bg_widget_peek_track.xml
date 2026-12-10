@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Peek line: the track the line drains along. A dark groove carries a faint light track, so the
+     line and what is left of its length read on dark glass and on a bright colour alike. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#73000000" />
+            <corners android:radius="2.5dp" />
+        </shape>
+    </item>
+    <item
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp"
+        android:top="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#38FFFFFF" />
+            <corners android:radius="1.5dp" />
+        </shape>
+    </item>
+</layer-list>

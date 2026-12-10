@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Timer's ring: its level says how much of the circle is left. White, so the renderer tints it. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:innerRadiusRatio="2.25"
+    android:shape="ring"
+    android:thicknessRatio="18"
+    android:useLevel="true">
+    <solid android:color="#FFFFFFFF" />
+</shape>

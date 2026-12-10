@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A just-dismissed alarm: the check pops in while two waves of confetti sparkles spin out and fade. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ViewFlipper
+        android:id="@+id/widget_alarm_sparkle"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_sparkle_burst">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_sparkle" />
+    </ViewFlipper>
+
+    <ViewFlipper
+        android:id="@+id/widget_alarm_sparkle_2"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_sparkle_burst_2">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_sparkle_2" />
+    </ViewFlipper>
+
+    <ViewFlipper
+        android:id="@+id/widget_alarm_done"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_check_pop">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_done_check" />
+    </ViewFlipper>
+</FrameLayout>

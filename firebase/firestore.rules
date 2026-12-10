@@ -1,0 +1,477 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedInAs(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function validRevision(value) {
+      return value is int && value > 0;
+    }
+
+    function validOptionalRevision(value) {
+      return value == null || validRevision(value);
+    }
+
+    function validBoundedString(value, maximumLength) {
+      return value is string && value.size() > 0 && value.size() <= maximumLength;
+    }
+
+    function validAlarmShape(alarmId) {
+      let value = request.resource.data;
+      return value.keys().hasOnly([
+          'schemaVersion',
+          'recordId',
+          'revision',
+          'baseRevision',
+          'deleted',
+          'payload',
+          'payloadHash',
+          'commandId',
+          'deviceId',
+          'clientUpdatedAt',
+          'serverUpdatedAt'
+        ])
+        && value.keys().hasAll([
+          'schemaVersion',
+          'recordId',
+          'revision',
+          'baseRevision',
+          'deleted',
+          'payload',
+          'payloadHash',
+          'commandId',
+          'deviceId',
+          'clientUpdatedAt',
+          'serverUpdatedAt'
+        ])
+        && value.schemaVersion == 1
+        && value.recordId == alarmId
+        && validRevision(value.revision)
+        && validOptionalRevision(value.baseRevision)
+        && value.deleted is bool
+        && validBoundedString(value.commandId, 128)
+        && validBoundedString(value.deviceId, 128)
+        && value.clientUpdatedAt is timestamp
+        && value.serverUpdatedAt == request.time
+        && (
+          (
+            value.deleted == true
+            && value.payload == null
+            && value.payloadHash == null
+          )
+          ||
+          (
+            value.deleted == false
+            && validBoundedString(value.payload, 262144)
+            && validBoundedString(value.payloadHash, 128)
+          )
+        );
+    }
+
+    function validAlarmCreate(alarmId) {
+      return validAlarmShape(alarmId)
+        && request.resource.data.baseRevision == null;
+    }
+
+    function validAlarmUpdate(alarmId) {
+      return validAlarmShape(alarmId)
+        && request.resource.data.recordId == resource.data.recordId
+        && request.resource.data.schemaVersion == resource.data.schemaVersion
+        && request.resource.data.baseRevision == resource.data.revision
+        && request.resource.data.revision > resource.data.revision;
+    }
+
+    function validDeviceShape(deviceId) {
+      let value = request.resource.data;
+      return value.keys().hasOnly([
+          'deviceId',
+          'name',
+          'ringEnabled',
+          'active',
+          'protocolVersion',
+          'createdAt',
+          'lastSeenAt'
+        ])
+        && value.keys().hasAll([
+          'deviceId',
+          'name',
+          'ringEnabled',
+          'active',
+          'protocolVersion',
+          'createdAt',
+          'lastSeenAt'
+        ])
+        && value.deviceId == deviceId
+        && validBoundedString(value.name, 80)
+        && value.ringEnabled is bool
+        && value.active is bool
+        && value.protocolVersion == 1
+        && value.createdAt is timestamp
+        && value.lastSeenAt == request.time;
+    }
+
+    function validRedditSetupShape() {
+      let value = request.resource.data;
+      return value.keys().hasOnly([
+          'schemaVersion',
+          'revision',
+          'baseRevision',
+          'setupJson',
+          'setupHash',
+          'deviceId',
+          'clientUpdatedAt',
+          'serverUpdatedAt'
+        ])
+        && value.keys().hasAll([
+          'schemaVersion',
+          'revision',
+          'baseRevision',
+          'setupJson',
+          'setupHash',
+          'deviceId',
+          'clientUpdatedAt',
+          'serverUpdatedAt'
+        ])
+        && value.schemaVersion == 1
+        && validRevision(value.revision)
+        && validOptionalRevision(value.baseRevision)
+        && validBoundedString(value.setupJson, 262144)
+        && validBoundedString(value.setupHash, 128)
+        && validBoundedString(value.deviceId, 128)
+        && value.clientUpdatedAt is timestamp
+        && value.serverUpdatedAt == request.time;
+    }
+
+    function validRedditReadReceiptShape(receiptId) {
+      let value = request.resource.data;
+      return value.keys().hasOnly([
+          'schemaVersion',
+          'notificationKey',
+          'keyHash',
+          'deviceId',
+          'clientOpenedAt',
+          'serverOpenedAt'
+        ])
+        && value.keys().hasAll([
+          'schemaVersion',
+          'notificationKey',
+          'keyHash',
+          'deviceId',
+          'clientOpenedAt',
+          'serverOpenedAt'
+        ])
+        && value.schemaVersion == 1
+        && validBoundedString(value.notificationKey, 4096)
+        && validBoundedString(value.keyHash, 64)
+        && value.keyHash == receiptId
+        && validBoundedString(value.deviceId, 128)
+        && value.clientOpenedAt is timestamp
+        && value.serverOpenedAt == request.time;
+    }
+
+    function validRedditPostShape(postId) {
+      let value = request.resource.data;
+      return value.keys().hasOnly([
+          'schemaVersion',
+          'notificationKey',
+          'keyHash',
+          'url',
+          'title',
+          'subreddit',
+          'capturedAt',
+          'postTime',
+          'phones',
+          'serverUpdatedAt'
+        ])
+        && value.keys().hasAll([
+          'schemaVersion',
+          'notificationKey',
+          'keyHash',
+          'url',
+          'title',
+          'subreddit',
+          'capturedAt',
+          'postTime',
+          'phones',
+          'serverUpdatedAt'
+        ])
+        && postId.matches('^[0-9a-f]{64}$')
+        && value.schemaVersion == 1
+        && validBoundedString(value.notificationKey, 4096)
+        && validBoundedString(value.keyHash, 64)
+        && value.keyHash == postId
+        && value.url is string && value.url.size() <= 2048
+        && validBoundedString(value.title, 2000)
+        && value.subreddit is string && value.subreddit.size() <= 100
+        && value.capturedAt is int
+        && value.postTime is int
+        && value.phones is list && value.phones.size() >= 1 && value.phones.size() <= 8
+        && value.serverUpdatedAt == request.time;
+    }
+
+    function validRemoteStateShape() {
+      let value = request.resource.data;
+      let keys = [
+        'schemaVersion', 'deviceId', 'deviceName', 'appVersion', 'zoneId', 'battery', 'charging',
+        'reason', 'moveChoices', 'snoozeChoices', 'alarms', 'ringing', 'missed', 'checks',
+        'publishedAt'
+      ];
+      return value.keys().hasOnly(keys) && value.keys().hasAll(keys)
+        && value.schemaVersion == 1
+        && validBoundedString(value.deviceId, 128)
+        && validBoundedString(value.deviceName, 80)
+        && validBoundedString(value.appVersion, 40)
+        && validBoundedString(value.zoneId, 64)
+        && value.battery is int && value.battery >= -1 && value.battery <= 100
+        && value.charging is bool
+        && validBoundedString(value.reason, 40)
+        && value.moveChoices is list && value.moveChoices.size() <= 32
+        && value.snoozeChoices is list && value.snoozeChoices.size() <= 16
+        && value.alarms is list && value.alarms.size() <= 40
+        && value.ringing is list && value.ringing.size() <= 8
+        && value.missed is list && value.missed.size() <= 8
+        && value.checks is list && value.checks.size() <= 8
+        && value.publishedAt == request.time;
+    }
+
+    function validRemotePushShape() {
+      let value = request.resource.data;
+      let keys = ['schemaVersion', 'deviceId', 'token', 'updatedAt'];
+      return value.keys().hasOnly(keys) && value.keys().hasAll(keys)
+        && value.schemaVersion == 1
+        && validBoundedString(value.deviceId, 128)
+        && validBoundedString(value.token, 4096)
+        && value.updatedAt == request.time;
+    }
+
+    // A browser that asked for ringing alerts (phone 0.2.76): its Web Push address and a label.
+    function validRemoteBrowserShape(browserId) {
+      let value = request.resource.data;
+      let keys = ['schemaVersion', 'token', 'label', 'updatedAt'];
+      return browserId.matches('^[A-Za-z0-9_-]{8,128}$')
+        && value.keys().hasOnly(keys) && value.keys().hasAll(keys)
+        && value.schemaVersion == 1
+        && validBoundedString(value.token, 4096)
+        && validBoundedString(value.label, 80)
+        && value.updatedAt == request.time;
+    }
+
+    function validRemoteCommandCreate(commandId) {
+      let value = request.resource.data;
+      let keys = [
+        'schemaVersion', 'action', 'alarmId', 'occurrenceId', 'scheduledAt', 'revision',
+        'expectedUpdatedAt', 'expectedEffectiveAt', 'minutes', 'title', 'status', 'createdAt'
+      ];
+      return commandId.matches('^[A-Za-z0-9_-]{16,64}$')
+        && value.keys().hasOnly(keys.concat(['confirmedAt', 'request'])) && value.keys().hasAll(keys)
+        && validRemoteTapDeadline(value)
+        && validRemoteAlarmRequest(value)
+        && value.schemaVersion == 1
+        && value.action in [
+          'ping', 'skip', 'undoSkip', 'moveLater', 'restore', 'snooze', 'dismiss', 'done',
+          'confirmAwake', 'delete', 'create', 'draftAlarm', 'setAlarm', 'undoAlarm'
+        ]
+        && value.alarmId is string && value.alarmId.size() <= 128
+        && value.occurrenceId is string && value.occurrenceId.size() <= 256
+        && value.scheduledAt is int
+        && value.revision is int
+        && value.expectedUpdatedAt is int
+        && value.expectedEffectiveAt is int
+        && value.minutes is int && value.minutes >= 0 && value.minutes <= 720
+        && value.title is string && value.title.size() <= 200
+        && value.status == 'pending'
+        && value.createdAt == request.time;
+    }
+
+    // A delete (and setting or undoing a typed alarm) carries the time it was confirmed (the
+    // browser's clock) and is refused once it reaches the server over 60 s later, so a write held
+    // back by a bad connection can't land long after the page gave up on it. A clock over 30 s ahead
+    // is refused too, which bounds that wait.
+    function validRemoteTapDeadline(value) {
+      return !(value.action in ['delete', 'setAlarm', 'undoAlarm'])
+        ? !('confirmedAt' in value)
+        : value.confirmedAt is timestamp
+          && request.time < value.confirmedAt + duration.value(60, 's')
+          && value.confirmedAt < request.time + duration.value(30, 's');
+    }
+
+    // The words of a typed alarm, only on the actions that use them.
+    function validRemoteAlarmRequest(value) {
+      return !(value.action in ['draftAlarm', 'setAlarm', 'undoAlarm'])
+        ? !('request' in value)
+        : value.request is map
+          && value.request.keys().hasOnly(['text', 'answers', 'key', 'readAt', 'fingerprint', 'revisions'])
+          && value.request.keys().hasAll(['text', 'answers', 'key', 'readAt', 'fingerprint', 'revisions'])
+          && value.request.text is string && value.request.text.size() <= 300
+          && value.request.answers is list && value.request.answers.size() <= 3
+          && value.request.key is string && value.request.key.matches('^([A-Za-z0-9_-]{16,64})?$')
+          && value.request.readAt is int
+          && value.request.fingerprint is string && value.request.fingerprint.size() <= 64
+          && value.request.revisions is list && value.request.revisions.size() <= 24;
+    }
+
+    // Only the phone's answer may change a command, once, from pending.
+    function validRemoteCommandAnswer() {
+      let value = request.resource.data;
+      return resource.data.status == 'pending'
+        && value.diff(resource.data).affectedKeys().hasOnly(['status', 'message', 'handledAt', 'handledBy', 'reply'])
+        && (!('reply' in value) || (value.action in ['draftAlarm', 'setAlarm'] && value.reply is map && value.reply.size() <= 8))
+        && value.status in ['done', 'failed', 'expired']
+        && value.message is string && value.message.size() <= 300
+        && validBoundedString(value.handledBy, 128)
+        && value.handledAt == request.time;
+    }
+
+    // Skips and moves shared between the account's phones (phone 0.2.102, iPhone 0.3.0): one
+    // record per ring, keyed by the alarm and the ring's normal time. Each write names the version
+    // it replaces, so a phone that was offline can't silently overwrite a newer change.
+    function validRingChangeShape(changeId) {
+      let value = request.resource.data;
+      let keys = [
+        'schemaVersion', 'alarmId', 'scheduledAt', 'kind', 'effectiveAt', 'alarmRevision',
+        'version', 'baseVersion', 'deviceId', 'changedAt', 'serverUpdatedAt'
+      ];
+      return value.keys().hasOnly(keys) && value.keys().hasAll(keys)
+        && value.schemaVersion == 1
+        && validBoundedString(value.alarmId, 128)
+        && value.scheduledAt is int
+        && changeId == value.alarmId + '_' + string(value.scheduledAt)
+        && value.kind in ['skip', 'move', 'normal']
+        && (value.kind == 'move' ? value.effectiveAt is int : (value.effectiveAt == null || value.effectiveAt is int))
+        && (value.kind != 'normal' || value.effectiveAt == null)
+        && validRevision(value.alarmRevision)
+        && validRevision(value.version)
+        && validBoundedString(value.deviceId, 128)
+        && value.changedAt is int
+        && value.serverUpdatedAt == request.time;
+    }
+
+    match /users/{userId}/alarms/{alarmId} {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId) && validAlarmCreate(alarmId);
+      allow update: if signedInAs(userId) && validAlarmUpdate(alarmId);
+      // Alarm records are deleted only through revisioned tombstones.
+      allow delete: if false;
+    }
+
+    match /users/{userId}/ringChanges/{changeId} {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId) && validRingChangeShape(changeId)
+        && request.resource.data.version == 1
+        && request.resource.data.baseVersion == null;
+      allow update: if signedInAs(userId) && validRingChangeShape(changeId)
+        && request.resource.data.alarmId == resource.data.alarmId
+        && request.resource.data.scheduledAt == resource.data.scheduledAt
+        && request.resource.data.baseVersion == resource.data.version
+        && request.resource.data.version == resource.data.version + 1;
+      // Clean-up only, two days after the ring (moved or not) has passed.
+      allow delete: if signedInAs(userId)
+        && request.time > timestamp.value(
+          (resource.data.effectiveAt is int && resource.data.effectiveAt > resource.data.scheduledAt
+            ? resource.data.effectiveAt : resource.data.scheduledAt) + 172800000);
+    }
+
+    match /users/{userId}/devices/{deviceId} {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId)
+        && validDeviceShape(deviceId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.ringEnabled == false;
+      allow update: if signedInAs(userId)
+        && validDeviceShape(deviceId)
+        && request.resource.data.deviceId == resource.data.deviceId
+        && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if false;
+    }
+
+    match /users/{userId}/redditSetups/current {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId)
+        && validRedditSetupShape()
+        && request.resource.data.revision == 1
+        && request.resource.data.baseRevision == null;
+      allow update: if signedInAs(userId)
+        && validRedditSetupShape()
+        && request.resource.data.baseRevision == resource.data.revision
+        && request.resource.data.revision == resource.data.revision + 1;
+      allow delete: if false;
+    }
+
+    match /users/{userId}/redditReadReceipts/{receiptId} {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId)
+        && validRedditReadReceiptShape(receiptId);
+      allow update: if signedInAs(userId)
+        && validRedditReadReceiptShape(receiptId)
+        && request.resource.data.notificationKey == resource.data.notificationKey
+        && request.resource.data.keyHash == resource.data.keyHash;
+      allow delete: if false;
+    }
+
+    // Pending posts mirrored for the web Pending page (Boost 0.8.45). Phones create and merge
+    // them; a phone or the page deletes one when the post is handled.
+    match /users/{userId}/redditPosts/{postId} {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId) && validRedditPostShape(postId);
+      allow update: if signedInAs(userId)
+        && validRedditPostShape(postId)
+        && request.resource.data.notificationKey == resource.data.notificationKey;
+      allow delete: if signedInAs(userId);
+    }
+
+    // Swipe logs from the web Pending page (2026-11-02): Shift+D saves the page's recent trackpad
+    // events (timings and deltas only, no post titles) so a misbehaving swipe on any computer can
+    // be read back. Written once, never changed; the owner may delete them.
+    function validSwipeLogShape() {
+      let value = request.resource.data;
+      return value.keys().hasOnly(['schemaVersion', 'build', 'userAgent', 'log', 'createdAt'])
+        && value.keys().hasAll(['schemaVersion', 'build', 'userAgent', 'log', 'createdAt'])
+        && value.schemaVersion == 1
+        && validBoundedString(value.build, 80)
+        && validBoundedString(value.userAgent, 512)
+        && validBoundedString(value.log, 900000)
+        && value.createdAt == request.time;
+    }
+
+    match /users/{userId}/swipeLogs/{logId} {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId) && logId.size() <= 64 && validSwipeLogShape();
+      allow update: if false;
+      allow delete: if signedInAs(userId);
+    }
+
+    // Remote control (phone 0.2.75): the ringing phone publishes its status and next alarms, and
+    // its push address for the relay; the web page sends one command at a time, which the phone
+    // carries out and answers. Everything stays private to the signed-in owner.
+    match /users/{userId}/remote/state {
+      allow read: if signedInAs(userId);
+      allow create, update: if signedInAs(userId) && validRemoteStateShape();
+      allow delete: if signedInAs(userId);
+    }
+
+    match /users/{userId}/remote/push {
+      allow read: if signedInAs(userId);
+      allow create, update: if signedInAs(userId) && validRemotePushShape();
+      allow delete: if signedInAs(userId);
+    }
+
+    match /users/{userId}/remoteBrowsers/{browserId} {
+      allow read: if signedInAs(userId);
+      allow create, update: if signedInAs(userId) && validRemoteBrowserShape(browserId);
+      allow delete: if signedInAs(userId);
+    }
+
+    match /users/{userId}/remoteCommands/{commandId} {
+      allow read: if signedInAs(userId);
+      allow create: if signedInAs(userId) && validRemoteCommandCreate(commandId);
+      allow update: if signedInAs(userId) && validRemoteCommandAnswer();
+      allow delete: if signedInAs(userId);
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

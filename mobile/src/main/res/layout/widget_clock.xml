@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RelativeLayout preserves the clock's baseline for the adjacent AM/PM label. -->
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+    <TextView
+        android:id="@+id/widget_alarm_time"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/space_grotesk"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="07:00"
+        android:textColor="#FFFFFFFF"
+        android:textSize="28sp"
+        android:textFontWeight="500" />
+    <ViewFlipper
+        android:id="@+id/widget_time_highlight_flipper"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:inAnimation="@anim/widget_time_highlight"
+        android:animateFirstView="true"
+        android:autoStart="false"
+        android:visibility="gone"
+        android:importantForAccessibility="noHideDescendants">
+        <TextView
+            android:id="@+id/widget_alarm_time_highlight"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/space_grotesk"
+            android:fontFeatureSettings="tnum"
+            android:includeFontPadding="false"
+            android:clickable="false"
+            android:focusable="false"
+            android:text="07:00"
+            android:textColor="#7CC6FF"
+            android:textSize="28sp"
+            android:textFontWeight="500" />
+    </ViewFlipper>
+</RelativeLayout>

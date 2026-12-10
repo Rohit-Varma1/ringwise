@@ -1,0 +1,682 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up Next's art designs (Aurora, Tide, Ticket, Poster, Neon, Split-flap, Cascade, Fuse): one
+     page for all of them. It keeps the Up Next card's view IDs, so the renderer binds Skip/Undo,
+     the quick delay, the delay grid, colours and taps exactly as on the card. Each design then
+     shows the parts it uses and has WidgetArt draw what views can't: a backdrop over the glass,
+     ink over the time's box, a strip under it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Glow, water or tint over the widget's glass. -->
+    <ImageView
+        android:id="@+id/widget_art_backdrop"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:visibility="gone" />
+
+    <include layout="@layout/widget_motion_layers" />
+
+    <FrameLayout
+        android:id="@+id/widget_card_divider"
+        android:layout_width="match_parent"
+        android:layout_height="0.6dp"
+        android:layout_gravity="top"
+        android:background="#24FFFFFF"
+        android:visibility="gone" />
+
+    <!-- Tapping anywhere that isn't a button moves on to the next alarm. -->
+    <FrameLayout
+        android:id="@+id/widget_card_tap_target"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/widget_card_body"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingLeft="14dp"
+        android:paddingTop="12dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="10dp">
+
+        <!-- Header: icon and name. It has no widget_header_row ID, so it stays while the delay
+             grid is open. -->
+        <!-- Room at the top for a design that centres its light (Bokeh). The renderer sets its height. -->
+        <FrameLayout
+            android:id="@+id/widget_art_top_gap"
+            android:layout_width="match_parent"
+            android:layout_height="1px" />
+
+        <LinearLayout
+            android:id="@+id/widget_art_header"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/widget_art_badge"
+                android:clipChildren="false"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="7dp">
+
+                <FrameLayout
+                    android:id="@+id/widget_alarm_pulse_slot"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <ImageView
+                    android:id="@+id/widget_alarm_badge"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null" />
+
+                <ImageView
+                    android:id="@+id/widget_alarm_symbol"
+                    android:layout_width="12dp"
+                    android:layout_height="12dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_alarm_notification"
+                    android:contentDescription="@null" />
+
+                <FrameLayout
+                    android:id="@+id/widget_alarm_done_slot"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/widget_alarm_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="none"
+                android:fadingEdgeLength="20dp"
+                android:fontFamily="google-sans-medium"
+                android:requiresFadingEdge="horizontal"
+                android:singleLine="true"
+                android:text="Alarm"
+                android:textColor="#E6FFFFFF"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/widget_repeat_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="google-sans-medium"
+                android:maxLines="1"
+                android:text="↻1d"
+                android:textColor="#99FFFFFF"
+                android:textSize="10sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Later / Earlier tabs, shown only while the delay grid is open. -->
+        <include layout="@layout/widget_adjust_tabs" />
+
+        <!-- The time's box. A design either shows the clock itself or draws the time as ink and
+             keeps the clock, invisible, as what a tap on the time opens. -->
+        <FrameLayout
+            android:id="@+id/widget_art_hero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp">
+
+            <ImageView
+                android:id="@+id/widget_art_ink_under"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:visibility="gone" />
+
+            <ImageView
+                android:id="@+id/widget_art_ink"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:scaleType="fitXY"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/widget_art_clock_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:baselineAligned="true"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+
+                <include layout="@layout/widget_clock" />
+
+                <TextView
+                    android:id="@+id/widget_alarm_am_pm"
+                    android:fontFamily="google-sans-medium"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:text="AM"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- The countdown as plain text, or a live minutes:seconds count in the final minutes. -->
+        <LinearLayout
+            android:id="@+id/widget_caption_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <FrameLayout
+                android:id="@+id/widget_art_countdown_box"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/widget_countdown_color"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/bg_widget_color_capsule"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/widget_countdown_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="google-sans-medium"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="In 42m"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp" />
+
+                <Chronometer
+                    android:id="@+id/widget_countdown_live"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:countDown="true"
+                    android:fontFamily="google-sans-medium"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/widget_proximity_caption"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Fuse's cord, drawn by the renderer. -->
+        <ImageView
+            android:id="@+id/widget_art_strip"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_marginTop="2dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <!-- A design's sharp picture (Metro's line, Pillars' columns). It sits straight above the
+             bottom row and the renderer sets its height, so it knows where its labels go. -->
+        <ImageView
+            android:id="@+id/widget_art_scene"
+            android:layout_width="match_parent"
+            android:layout_height="1px"
+            android:layout_marginTop="2dp"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
+        <!-- The next two alarms as lines (Cascade, Split-flap); tapping one brings it up. -->
+        <LinearLayout
+            android:id="@+id/widget_art_rows"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/widget_art_row_1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_art_row_1_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/space_grotesk"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFFFF"
+                    android:textFontWeight="500"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:id="@+id/widget_art_row_1_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="google-sans-medium"
+                    android:gravity="end"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/widget_art_row_2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:baselineAligned="true"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/widget_art_row_2_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/space_grotesk"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:textColor="#FFFFFFFF"
+                    android:textFontWeight="500"
+                    android:textSize="20sp" />
+
+                <TextView
+                    android:id="@+id/widget_art_row_2_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="google-sans-medium"
+                    android:gravity="end"
+                    android:singleLine="true"
+                    android:textColor="#FFFFFFFF"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- "then 8:45" and the buttons. -->
+        <LinearLayout
+            android:clipChildren="false"
+            android:id="@+id/widget_art_bottom"
+            android:layout_width="match_parent"
+            android:layout_height="28dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_art_then"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="google-sans-medium"
+                android:singleLine="true"
+                android:textColor="#D9FFFFFF"
+                android:textSize="11sp" />
+
+            <FrameLayout
+                android:clipChildren="false"
+                android:id="@+id/widget_action_slot"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:clipChildren="false"
+            android:id="@+id/widget_action_slot_below"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <include layout="@layout/widget_art_picker" />
+    </LinearLayout>
+
+    <!-- Ticket: the perforation and the tear-off stub that holds the buttons. -->
+    <!-- The colour designs (Colour tiles, Fill column, Battery): every word they show, drawn by the app in the
+         drafts' own fonts (a widget's text views cannot use an app's fonts: the launcher ignores
+         them) and placed by margins at the drafts' positions. -->
+    <FrameLayout
+        android:id="@+id/widget_colour_layer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <!-- The words at the screen's full density: one-byte masks, each tinted its words' colour
+             and shown at its own size (the masks carry the screen's density), so nothing is stretched. -->
+        <ImageView
+            android:id="@+id/widget_colour_ink_1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="center"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_ink_2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="center"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_ink_3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="center"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_ink_4"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="center"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_ink_5"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="center"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_ink_6"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="center"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/widget_colour_time_tall"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_time_round"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_time_wide"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_ampm"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_label"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_countdown"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_note_1"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_note_2"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_note_3"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_note_4"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_tile_1_time"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_tile_1_name"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_tile_2_time"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_tile_2_name"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_tile_3_time"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_tile_3_name"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+        <ImageView
+            android:id="@+id/widget_colour_chip_label"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:layout_gravity="top|start"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <include layout="@layout/widget_motion_layers_over" />
+
+    <!-- Times on a design's lights, stops, columns or bulbs. Each label sits wherever its frame's
+         padding puts it, and a tap on it brings that alarm up. -->
+    <FrameLayout
+        android:id="@+id/widget_art_spots"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/widget_art_spot_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/widget_art_spot_1_text"
+                android:layout_width="48dp"
+                android:layout_height="26dp"
+                android:fontFamily="google-sans-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/widget_art_spot_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/widget_art_spot_2_text"
+                android:layout_width="48dp"
+                android:layout_height="26dp"
+                android:fontFamily="google-sans-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/widget_art_spot_3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/widget_art_spot_3_text"
+                android:layout_width="48dp"
+                android:layout_height="26dp"
+                android:fontFamily="google-sans-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <FrameLayout
+            android:id="@+id/widget_art_spot_4"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/widget_art_spot_4_text"
+                android:layout_width="48dp"
+                android:layout_height="26dp"
+                android:fontFamily="google-sans-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/widget_art_perforation"
+        android:layout_width="2dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:layout_marginEnd="53dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:clipChildren="false"
+        android:id="@+id/widget_art_stub"
+        android:layout_width="54dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end"
+        android:visibility="gone" />
+
+    <FrameLayout
+        android:id="@+id/widget_card_overlay_slot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

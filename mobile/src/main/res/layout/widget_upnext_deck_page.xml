@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up Next's Deck design for one alarm: the alarm's card in front, with the next two alarms' cards
+     tucked behind it above. The cards' glass is drawn with the widget's glass (see
+     WidgetGlassRenderer.renderDeckGlassBitmap); this lays the alarms' names on their visible edges.
+     Tapping a back card brings it to the front. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- The farthest card. The renderer sets the sides to match the glass. -->
+    <TextView
+        android:id="@+id/widget_deck_back_2"
+        android:layout_width="match_parent"
+        android:layout_height="18dp"
+        android:layout_marginLeft="36dp"
+        android:layout_marginRight="36dp"
+        android:ellipsize="none"
+        android:fadingEdgeLength="16dp"
+        android:fontFamily="google-sans-medium"
+        android:gravity="center"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:requiresFadingEdge="horizontal"
+        android:singleLine="true"
+        android:textColor="#80FFFFFF"
+        android:textSize="9sp" />
+
+    <TextView
+        android:id="@+id/widget_deck_back_1"
+        android:layout_width="match_parent"
+        android:layout_height="19dp"
+        android:layout_marginLeft="18dp"
+        android:layout_marginTop="18dp"
+        android:layout_marginRight="18dp"
+        android:ellipsize="none"
+        android:fadingEdgeLength="16dp"
+        android:fontFamily="google-sans-medium"
+        android:gravity="center"
+        android:paddingLeft="14dp"
+        android:paddingRight="14dp"
+        android:requiresFadingEdge="horizontal"
+        android:singleLine="true"
+        android:textColor="#B3FFFFFF"
+        android:textSize="10sp" />
+
+    <FrameLayout
+        android:id="@+id/widget_deck_card_slot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="37dp" />
+</FrameLayout>

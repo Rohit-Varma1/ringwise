@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capsule Champagne's buttons: a 1dp gold ring round a dark body. The draft's ring has six gold
+     stops; a shape's gradient takes three, so this is its darkest, brightest and mid gold. The body
+     is opaque, near the draft's black at 30% over the smoked card, so the gold doesn't show through. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:startColor="#FF7D5E33"
+                android:centerColor="#FFFFF3D2"
+                android:endColor="#FF9A7443" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+    <item
+        android:bottom="1dp"
+        android:left="1dp"
+        android:right="1dp"
+        android:top="1dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#FF151424" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+</layer-list>

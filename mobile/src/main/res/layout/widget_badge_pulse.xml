@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Added behind a card's icon badge only in an alarm's final minutes, so no flip timer runs otherwise. -->
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:autoStart="true"
+    android:flipInterval="1100"
+    android:inAnimation="@anim/widget_pulse_in"
+    android:outAnimation="@anim/widget_pulse_out">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null" />
+
+    <ImageView
+        android:id="@+id/widget_alarm_pulse_glow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null" />
+</ViewFlipper>

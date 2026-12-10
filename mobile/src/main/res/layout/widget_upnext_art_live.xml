@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Brim's page: the art page with one more layer under it, where the launcher plays the glass and liquid from a
+     remote drawing (WidgetBrim.document). A layout of its own, so no other design's page is ever drawn into a view
+     that still holds a drawing.
+     The frame fills the widget as the launcher really shows it; the page and its drawing get their height from the
+     renderer and stand in the frame's middle, as the launcher stands every other design's page (whose root it
+     centres). Left at the frame's top, a page taller than the widget lost its buttons off the bottom (Rohit's
+     Pixel, 2026-11-21: the launcher reports 214 dp and shows 202). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_live_page"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/widget_art_live"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_vertical"
+        android:importantForAccessibility="no" />
+
+    <include
+        layout="@layout/widget_upnext_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center_vertical" />
+</FrameLayout>

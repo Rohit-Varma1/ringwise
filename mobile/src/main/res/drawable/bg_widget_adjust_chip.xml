@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A move value in the Later/Earlier grid: a deep blue glass centre, so the wallpaper behind the
+     widget can't compete with the ivory value, and a fine cool rim, brighter on top. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:startColor="#73C9DAF2"
+                android:endColor="#2EC9DAF2" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+    <item android:left="1dp" android:top="1dp" android:right="1dp" android:bottom="1dp">
+        <shape android:shape="rectangle">
+            <gradient android:angle="270" android:startColor="#EB1D3150"
+                android:endColor="#EB132339" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+</layer-list>

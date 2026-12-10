@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The colour designs' ↻ badge: a word drawn into the page's masks, with no view of its own. -->
+    <item name="widget_colour_repeat" type="id" />
+</resources>

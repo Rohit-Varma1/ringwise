@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Undo cue, Orbit: the chip is only tinted, and a bright arc circles its rim. The ProgressBar turns
+     the arc by itself, as the action spinners do. On a wide chip the arc circles the arrow. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <ImageView
+        android:id="@+id/widget_undo_fill"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.26"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_undo_fill" />
+
+    <ProgressBar
+        android:id="@+id/widget_undo_orbit"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
+        android:indeterminate="true"
+        android:indeterminateBehavior="repeat"
+        android:indeterminateDrawable="@drawable/widget_undo_orbit"
+        android:indeterminateDuration="1100"
+        android:indeterminateOnly="true" />
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_arrow_pop"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="center"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_check_pop">
+
+        <ImageView
+            android:id="@+id/widget_undo_arrow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_undo" />
+    </ViewFlipper>
+</FrameLayout>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Up Next's copy of widget_action_row_icons: Skip shows a check, since a skip from the widget
+     usually means "already done", and the quick label is in Google Sans.
+
+     Compact actions that share the clock's row: Skip and Adjust are icon chips, the quick shortcut
+     keeps its short label. The IDs match the old full-width rows, so the renderer and the pending
+     feedback bind them unchanged; the skip label views stay gone and only carry text for reuse.
+
+     Each clickable frame is larger than the 28dp chip it draws: it fills the clock row's height
+     and splits the 4dp gaps between neighbours, so a slightly-off tap still lands on the action
+     instead of flipping the page. The chips' visible size and spacing are unchanged. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipChildren="false"
+    android:id="@+id/widget_bottom_bar"
+    android:layout_width="wrap_content"
+    android:layout_height="match_parent"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <FrameLayout
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:id="@+id/widget_btn_skip"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingRight="2dp">
+
+        <FrameLayout
+            android:clipChildren="false"
+            android:id="@+id/widget_btn_skip_chip"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_widget_action_ghost">
+
+            <FrameLayout
+                android:clipChildren="false"
+                android:id="@+id/widget_undo_cue_slot"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <ImageView
+                android:id="@+id/widget_btn_skip_icon"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="center"
+                android:alpha="0.85"
+                android:src="@drawable/ic_widget_check"
+                android:contentDescription="@null" />
+
+            <ProgressBar
+                android:id="@+id/widget_skip_progress"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateTint="#DDE7FF"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/widget_skip_label_space"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/widget_skip_next"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/widget_btn_skip_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/widget_skip_next"
+                android:visibility="gone" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/widget_btn_add_30"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingLeft="2dp"
+        android:paddingRight="2dp">
+
+        <FrameLayout
+            android:id="@+id/widget_btn_add_30_chip"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_widget_action_ghost"
+            android:minWidth="28dp"
+            android:paddingLeft="7dp"
+            android:paddingRight="7dp">
+
+            <TextView
+                android:id="@+id/widget_btn_add_30_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="google-sans-medium"
+                android:singleLine="true"
+                android:alpha="0.9"
+                android:text="+30m"
+                android:textColor="#7CC6FF"
+                android:textSize="10sp" />
+
+            <ProgressBar
+                android:id="@+id/widget_quick_adjust_progress"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_gravity="center"
+                android:indeterminate="true"
+                android:indeterminateTint="#DDE7FF"
+                android:importantForAccessibility="no"
+                android:visibility="gone" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/widget_btn_adjust"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingLeft="2dp">
+
+        <FrameLayout
+            android:id="@+id/widget_btn_adjust_chip"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_widget_action_ghost">
+
+            <ImageView
+                android:id="@+id/widget_btn_adjust_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:alpha="0.85"
+                android:src="@drawable/ic_widget_more"
+                android:contentDescription="@null" />
+
+            <!-- Only the spinner shows while a picked delay applies; the amount would widen the chip. -->
+            <LinearLayout
+                android:id="@+id/widget_adjust_pending"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:id="@+id/widget_adjust_progress"
+                    style="?android:attr/progressBarStyleSmall"
+                    android:layout_width="13dp"
+                    android:layout_height="13dp"
+                    android:indeterminate="true"
+                    android:indeterminateTint="#DDE7FF"
+                    android:importantForAccessibility="no" />
+
+                <TextView
+                    android:id="@+id/widget_adjust_pending_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Back to the first alarm, shown only on a later page of a tap-to-flip widget (see
+         RingwiseWidgetStackService.renderCard). Last in the row, away from Skip. -->
+    <FrameLayout
+        android:id="@+id/widget_btn_first"
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:paddingLeft="4dp"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/widget_btn_first_chip"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_widget_action_ghost">
+
+            <ImageView
+                android:id="@+id/widget_btn_first_icon"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center"
+                android:alpha="0.85"
+                android:src="@drawable/ic_widget_first"
+                android:contentDescription="@null" />
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

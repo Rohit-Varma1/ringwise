@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A view animation begins on the first drawn frame, including freshly inflated collection
+     rows. Its final transparent frame persists without a provider-side cleanup callback. -->
+<alpha xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fromAlpha="1"
+    android:toAlpha="0"
+    android:duration="950"
+    android:fillAfter="true"
+    android:interpolator="@android:interpolator/fast_out_linear_in" />

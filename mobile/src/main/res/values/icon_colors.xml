@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#06183A</color>
+    <!-- Backgrounds for the alternate launcher icons picked in Settings > App icon. -->
+    <color name="ic_launcher_sunrise_background">#FF7A45</color>
+    <color name="ic_launcher_voice_ring_background">#5B3FD6</color>
+    <color name="ic_launcher_night_moon_background">#14213D</color>
+    <color name="ic_launcher_twin_bell_background">#E63946</color>
+    <color name="ic_launcher_lime_wave_background">#111111</color>
+    <color name="ic_launcher_day_night_background">#2B1B5A</color>
+    <color name="ic_launcher_mountain_dawn_background">#7EC8E3</color>
+    <color name="ic_launcher_orange_dial_background">#0B0B0B</color>
+</resources>

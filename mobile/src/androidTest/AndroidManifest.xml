@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver android:name="com.rohitvarma.ringwise.mobile.widget.WidgetClickCaptureReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

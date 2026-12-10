@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ringwise</string>
+    <string name="voice_shortcut_short_label">Speak alarm</string>
+    <string name="voice_shortcut_long_label">Create an Ringwise alarm by voice</string>
+    <string name="type_shortcut_short_label">Type alarm</string>
+    <string name="type_shortcut_long_label">Type an Ringwise alarm quietly</string>
+    <string name="voice_shortcut_disabled_message">Voice alarms are unavailable</string>
+    <string name="voice_tile_label">Speak Ringwise</string>
+    <string name="widget_hero_label">Ringwise Hero Hub</string>
+    <string name="widget_hero_description">Large frosted glass widget with next alarm, countdown, skip, and toggle actions.</string>
+    <string name="widget_compact_label">Ringwise Glance</string>
+    <string name="widget_compact_description">Compact frosted glass widget showing next alarm and toggle switch.</string>
+    <string name="widget_upnext_label">Ringwise Up Next</string>
+    <string name="widget_upnext_row_skipped">Skipped</string>
+    <string name="widget_next12_title">NEXT 12 HOURS</string>
+    <string name="widget_timeline_now">"now · "</string>
+    <string name="widget_timeline_last">nothing after this</string>
+    <string name="widget_today_title">TODAY</string>
+    <string name="widget_today_none">nothing done yet today</string>
+    <string name="widget_upnext_description">Your next alarm with its actions, and the alarms after it underneath.</string>
+    <string name="widget_no_upcoming_alarms">No upcoming alarms</string>
+    <string name="widget_tap_to_add">Tap + to schedule an alarm</string>
+    <string name="widget_skip_next">Skip next</string>
+    <string name="widget_done">Done</string>
+    <string name="widget_done_caption">NICE WORK</string>
+    <string name="widget_ringing">Ringing</string>
+    <string name="widget_ringing_caption">RINGING NOW</string>
+    <string name="widget_configure_title">Customize Glass Widget</string>
+</resources>

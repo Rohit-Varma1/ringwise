@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Undo cue, Glow: a soft halo swells out from behind the chip and settles back. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_glow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:autoStart="true"
+        android:clipChildren="false"
+        android:flipInterval="850"
+        android:inAnimation="@anim/widget_undo_glow_in"
+        android:outAnimation="@anim/widget_undo_glow_out">
+
+        <ImageView
+            android:id="@+id/widget_undo_halo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/bg_widget_undo_halo" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null" />
+    </ViewFlipper>
+
+    <ImageView
+        android:id="@+id/widget_undo_fill"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_undo_fill" />
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_arrow_pop"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="center"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_check_pop">
+
+        <ImageView
+            android:id="@+id/widget_undo_arrow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_undo" />
+    </ViewFlipper>
+</FrameLayout>

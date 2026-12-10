@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capsule Noir's buttons, as its draft draws them: black at 38% with a 0.8dp outline of white at 11%. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#61000000" />
+    <stroke
+        android:width="0.8dp"
+        android:color="#1CFFFFFF" />
+    <corners android:radius="100dp" />
+</shape>

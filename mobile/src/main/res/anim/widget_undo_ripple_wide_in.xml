@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- widget_undo_ripple_in for a wide chip, which grows less sideways so it stays near the chip. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="650"
+    android:interpolator="@android:interpolator/linear">
+    <scale
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="1.06"
+        android:toYScale="1.26" />
+    <alpha
+        android:fromAlpha="0.9"
+        android:toAlpha="0.45" />
+</set>

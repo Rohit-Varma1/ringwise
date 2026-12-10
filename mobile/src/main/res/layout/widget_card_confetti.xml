@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Full-card celebration for a just-dismissed alarm: a wash of the alarm's colour and two waves
+    of confetti. Each flipper's first display plays its one-shot animation, then stays hidden.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ViewFlipper
+        android:id="@+id/widget_confetti_flash"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_confetti_flash">
+
+        <ImageView
+            android:id="@+id/widget_confetti_flash_image"
+            android:alpha="0.4"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_confetti_flash_shape" />
+    </ViewFlipper>
+
+    <ViewFlipper
+        android:id="@+id/widget_confetti_a"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_confetti_burst_a">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_confetti_a" />
+    </ViewFlipper>
+
+    <ViewFlipper
+        android:id="@+id/widget_confetti_b"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_confetti_burst_b">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/widget_confetti_b" />
+    </ViewFlipper>
+</FrameLayout>

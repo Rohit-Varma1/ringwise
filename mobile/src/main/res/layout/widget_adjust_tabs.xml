@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_adjust_tabs"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="4dp"
+    android:background="@drawable/bg_countdown_pill"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="2dp"
+    android:visibility="gone">
+    <TextView
+        android:id="@+id/widget_adjust_tab_later"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:minWidth="36dp"
+        android:paddingLeft="3dp"
+        android:paddingRight="3dp"
+        android:fontFamily="@font/manrope"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="Later"
+        android:textColor="#FFFFFFFF"
+        android:textSize="9sp"
+        android:textStyle="bold" />
+    <TextView
+        android:id="@+id/widget_adjust_tab_earlier"
+        android:layout_width="wrap_content"
+        android:layout_height="20dp"
+        android:minWidth="36dp"
+        android:paddingLeft="3dp"
+        android:paddingRight="3dp"
+        android:fontFamily="@font/manrope"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="Earlier"
+        android:textColor="#FFFFFFFF"
+        android:textSize="9sp"
+        android:textStyle="bold" />
+    <ImageView
+        android:id="@+id/widget_adjust_tab_delete"
+        android:layout_width="28dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="1dp"
+        android:background="@drawable/bg_widget_action_pill"
+        android:contentDescription="Delete alarm"
+        android:padding="3dp"
+        android:src="@drawable/ic_widget_delete" />
+</LinearLayout>

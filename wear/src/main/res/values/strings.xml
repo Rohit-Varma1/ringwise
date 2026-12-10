@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ringwise</string>
+    <string name="voice_tile_label">Speak alarm</string>
+    <string name="voice_tile_description">Create an Ringwise alarm with your voice</string>
+    <string name="next_alarm_complication_label">Ringwise next alarm</string>
+    <string name="next_alarm_tile_label">Next alarm</string>
+    <string name="next_alarm_tile_description">See your next Ringwise alarm and phone or Watch delivery status</string>
+</resources>

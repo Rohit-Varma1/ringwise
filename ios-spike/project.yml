@@ -1,0 +1,39 @@
+name: RingwiseTest
+options:
+  bundleIdPrefix: com.rohitvarma
+  deploymentTarget: { iOS: "26.0" }
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  RingwiseTest:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: com.rohitvarma.ringwise.test, GENERATE_INFOPLIST_FILE: NO } }
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Ringwise Test
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIFileSharingEnabled: true
+        NSAlarmKitUsageDescription: Ringwise Test sets alarms so you can see whether they ring on this iPhone.
+        NSSupportsLiveActivities: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+  RingwiseTestUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies: [{ target: RingwiseTest }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: com.rohitvarma.ringwise.test.uitests } }
+schemes:
+  RingwiseTest:
+    build: { targets: { RingwiseTest: all, RingwiseTestUITests: [test] } }
+    test: { targets: [RingwiseTestUITests] }

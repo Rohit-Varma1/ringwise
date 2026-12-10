@@ -1,0 +1,15 @@
+RINGWISE WATCH BUILD — WEAR OS ONLY
+
+Never install the enclosed APK directly on an Android phone.
+
+Safe installation order:
+1. Install the Ringwise PHONE APK on the phone first.
+2. Extract this ZIP.
+3. Send the WATCH-ONLY APK to the watch using a Wear OS installer.
+
+If the round watch interface ever appears on the phone:
+- DO NOT UNINSTALL RINGWISE.
+- DO NOT CLEAR RINGWISE STORAGE.
+- Install the current PHONE APK over the existing app.
+
+Installing the phone APK over the wrong interface preserves the phone's alarm database.

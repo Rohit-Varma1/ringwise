@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The lamp's swing: 12° either way, easing at the ends, a full swing every 2.8 s. -->
+<objectAnimator xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="1400" android:interpolator="@android:anim/accelerate_decelerate_interpolator"
+    android:propertyName="rotation" android:repeatCount="infinite" android:repeatMode="reverse"
+    android:valueFrom="-12" android:valueTo="12" android:valueType="floatType" />

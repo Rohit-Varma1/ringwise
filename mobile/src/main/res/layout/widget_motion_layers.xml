@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The alive designs' moving parts, under the words: Comet's comet and moon, Waterfall's falling light in its
+     clipped channel. Each is a spinner that keeps drawing its own drawable; the renderer places and tints the
+     ones a design uses. None takes a tap, so taps reach the card under it. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_motion_under"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone">
+
+    <!-- One group per design under a switcher: a page shows its design's group with one instruction instead of
+         hiding every other design's parts one by one (2026-11-01: those hides, on all 20 pages, pushed Fogged
+         glass's update past what Android delivers and the widget froze after a tick). Child 0 shows nothing. -->
+    <ViewFlipper
+        android:id="@+id/widget_motion_under_pick"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/widget_motion_under_none"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <!-- Comet: the comet and the moon. -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_comet"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_comet"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateBehavior="repeat"
+            android:indeterminateDrawable="@drawable/widget_motion_comet"
+            android:indeterminateDuration="60000"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:interpolator="@android:anim/linear_interpolator"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_moon"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateBehavior="repeat"
+            android:indeterminateDrawable="@drawable/widget_motion_moon"
+            android:indeterminateDuration="23000"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:interpolator="@android:anim/linear_interpolator"
+            android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Waterfall: the falling light in its clipped channel. -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_waterfall"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <FrameLayout
+            android:id="@+id/widget_motion_fall_clip"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:background="@drawable/bg_widget_motion_channel"
+            android:clipToOutline="true"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:id="@+id/widget_motion_fall"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:indeterminate="true"
+                android:indeterminateDrawable="@drawable/widget_motion_fall"
+                android:indeterminateOnly="true"
+                android:indeterminateTintMode="src_in" />
+        </FrameLayout>
+        </FrameLayout>
+
+        <!-- Storm: cloud, rain and bolt cores, one view per pace. -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_storm"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_storm_calm"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_storm_calm"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="multiply"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_storm_brisk"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_storm_brisk"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="multiply"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_storm_urgent"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_storm_urgent"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="multiply"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_storm_rain"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_storm_rain"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_storm_cores_calm"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_storm_cores_calm"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_storm_cores_brisk"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_storm_cores_brisk"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_storm_cores_urgent"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_storm_cores_urgent"
+            android:indeterminateOnly="true"
+            android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Wisp: the ribbons, one view per pace. -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_wisp"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_wisp_calm"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_wisp_calm"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_wisp_brisk"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_wisp_brisk"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_wisp_urgent"
+            android:layout_width="1px"
+            android:layout_height="1px"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_wisp_urgent"
+            android:indeterminateOnly="true"
+            android:indeterminateTintMode="src_in"
+            android:visibility="gone" />
+        </FrameLayout>
+
+        <!-- Fogged glass: the fog breathing and a light drifting behind it. Not indeterminateOnly: these stretch over the whole card. -->
+        <FrameLayout
+            android:id="@+id/widget_motion_g_fog"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+        <ProgressBar
+            android:id="@+id/widget_motion_fog_breath"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_fog_breath"
+            android:indeterminateOnly="false"
+            android:indeterminateTintMode="src_in"
+            android:visibility="visible" />
+
+        <ProgressBar
+            android:id="@+id/widget_motion_fog_light"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:indeterminate="true"
+            android:indeterminateDrawable="@drawable/widget_motion_fog_light"
+            android:indeterminateOnly="false"
+            android:indeterminateTintMode="src_in"
+            android:visibility="visible" />
+        </FrameLayout>
+    </ViewFlipper>
+</FrameLayout>

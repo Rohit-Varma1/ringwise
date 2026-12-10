@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One-shot confetti wave across the card; stays hidden once it has faded. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:fillAfter="true"
+    android:startOffset="0">
+    <scale
+        android:duration="1200"
+        android:fromXScale="0.55"
+        android:fromYScale="0.55"
+        android:interpolator="@android:interpolator/decelerate_quad"
+        android:pivotX="50%"
+        android:pivotY="45%"
+        android:toXScale="1.1"
+        android:toYScale="1.1" />
+    <translate
+        android:duration="1200"
+        android:fromYDelta="-6%"
+        android:interpolator="@android:interpolator/accelerate_quad"
+        android:toYDelta="10%" />
+    <alpha
+        android:duration="120"
+        android:fromAlpha="0.0"
+        android:toAlpha="1.0" />
+    <alpha
+        android:duration="500"
+        android:fromAlpha="1.0"
+        android:startOffset="700"
+        android:toAlpha="0.0" />
+</set>

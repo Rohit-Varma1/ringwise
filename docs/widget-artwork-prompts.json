@@ -1,0 +1,26 @@
+{
+  "generator": "Built-in image_gen.imagegen (no external API key)",
+  "shared_prompt": "Use case: stylized-concept. Asset type: production Android widget texture, NOT a mockup. Use supplied image only as material and subject reference. Output ONE square 1024x1024 artwork, full bleed, no card, no rounded frame, no text, no typography, no clock, no buttons, no board, no headings. Strict grayscale silver-white on pure BLACK background: absolutely no color. This is a luminance master to recolor dynamically in software, so bright highlights must reach white and midtones must be strong. Background edges fade seamlessly to pure black. High fidelity luxurious photographic 3D material detail. No added borders or watermarks.",
+  "assets": [
+    {
+      "file": "mobile/src/main/res/drawable-nodpi/widget_eclipse_luminance.png",
+      "reference": "Eclipse concept exec-17fccbdf-e38d-4c69-8edf-2b2c8256174d.png",
+      "subject_prompt": "An isolated eclipse artwork: perfectly circular black planet centered at 50% x, 50% y, diameter 64% of square, detailed wispy solar corona and tiny plasma filaments extending to 90% width. Strong WHITE HOT rim with irregular bright flares around whole circumference, dimensional charcoal planetary edge, pure black near-empty disc interior for live clock overlay. Luminous surrounding mist and subtle fine particles. Match the rich textured corona in supplied Eclipse widget draft, NOT a thin outline. Vivid detail even at thumbnail size."
+    },
+    {
+      "file": "mobile/src/main/res/drawable-nodpi/widget_silk_luminance.png",
+      "reference": "Silk Current concept exec-988999b9-8dbf-4518-a58c-6e7456f7c6c6.png",
+      "subject_prompt": "A floating luminous silk ribbon current exactly like the ribbons in supplied Silk Current widgets. Three translucent flowing organic folded ribbons crossing the image diagonally horizontally, detailed shimmering threads and fine glistening fibers; rich soft specular folds and delicate scattered particles. Broad flowing S curves sweeping from left lower/middle to right upper/middle with multiple layered folds. Folds bright at sides, relatively dark central area around x50% y50% to preserve clock readability, but no hole or circle. Textile NOT solid tubes or wireframe lines."
+    },
+    {
+      "file": "mobile/src/main/res/drawable-nodpi/widget_prism_luminance.png",
+      "reference": "Prism Vault concept exec-224e6257-0b4c-4cfb-bfa4-14b3bc67b083.png",
+      "subject_prompt": "A front-facing faceted crystal gothic pentagonal vault arch matching supplied Prism Vault widget artwork. Peak centered at x50% y8%, bottom corners x7% and93% at y86%. Thick dimensional clear cut-glass frame made of many triangular crystal facets. Interior a deep pure black empty spacious portal reserved for live clock. Arch has brilliantly lit WHITE specular caustics, multiple reflections, prismatic geometric planes, fine edges, with a subtle polished reflective floor at y88%. Match original detailed crystal glass, NOT a flat polygon outline. No objects in opening."
+    },
+    {
+      "file": "mobile/src/main/res/drawable-nodpi/widget_tide_luminance.png",
+      "reference": "Fitted Pixel concepts exec-3339bb59-ff9d-4d6c-96dc-a21790d0b406.png",
+      "full_prompt": "Use case: stylized-concept. Asset type: production Android widget luminance texture. Create ONE square 1024x1024 grayscale silver-white artwork on pure black, no text, no card frame, no buttons or clock. Match specifically the Color Tide middle widget in the supplied reference: a SINGLE elegant luminous curved liquid light crest from the left edge at y56%, gently curving downward to a trough at x35% y67%, then rising to the right edge at y35%. A thin brilliant softly glowing specular silver crest, broad soft volumetric light bloom surrounding it and a luxurious smoky luminous gradient immediately beneath it. Fade smoothly to pure black above y25% and below y90%. NOT a flat solid-filled shape, NOT a sharp vector wave, no multiple waves, no ocean or horizon. Photographic glassy luminous fluid, soft focused light, black negative space across the top 40% for native clock text. Strictly monochrome white/silver/black for dynamic color mapping in app. No border, no watermark."
+    }
+  ]
+}

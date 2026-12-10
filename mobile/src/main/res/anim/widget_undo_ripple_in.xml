@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The first half of a ring's journey out from the chip; widget_undo_ripple_out is the rest. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="650"
+    android:interpolator="@android:interpolator/linear">
+    <scale
+        android:fromXScale="1.0"
+        android:fromYScale="1.0"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="1.38"
+        android:toYScale="1.38" />
+    <alpha
+        android:fromAlpha="0.9"
+        android:toAlpha="0.45" />
+</set>

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One of Up Next's rows for a later alarm: its colour dot, name and time on one line, lined up
+     with the card above (the dot under the card's icon, the name under its name). As on the card,
+     tapping the time opens the alarm and tapping anywhere else brings it up as the card. A long
+     name fades out instead of ending in "…". The renderer sets the height and side padding. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_upnext_row"
+    android:layout_width="match_parent"
+    android:layout_height="29dp">
+
+    <FrameLayout
+        android:id="@+id/widget_upnext_row_divider"
+        android:layout_width="match_parent"
+        android:layout_height="0.6dp"
+        android:layout_gravity="top"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:background="#24FFFFFF" />
+
+    <LinearLayout
+        android:id="@+id/widget_upnext_row_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp">
+
+        <FrameLayout
+            android:layout_width="24dp"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/widget_upnext_row_dot"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/widget_upnext_dot" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/widget_upnext_row_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="7dp"
+            android:layout_weight="1"
+            android:ellipsize="none"
+            android:fadingEdgeLength="20dp"
+            android:fontFamily="google-sans-medium"
+            android:requiresFadingEdge="horizontal"
+            android:singleLine="true"
+            android:text="Alarm"
+            android:textColor="#D9FFFFFF"
+            android:textSize="12sp" />
+
+        <!-- The time's tap area spans the row's full height and a little space before it. -->
+        <LinearLayout
+            android:id="@+id/widget_upnext_row_time_area"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="8dp">
+
+            <TextView
+                android:id="@+id/widget_upnext_row_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/space_grotesk"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="10:00"
+                android:textColor="#F2FFFFFF"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/widget_upnext_row_am_pm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="3dp"
+                android:fontFamily="google-sans-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:text="PM"
+                android:textColor="#A6FFFFFF"
+                android:textSize="9sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

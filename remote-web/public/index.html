@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#06070B">
+<title>Ringwise Remote</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%236CB6FF'/%3E%3Cpath d='M16 9v7l4 3' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ringwise">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;family=Roboto+Flex:opsz,wght@8..144,300..800&amp;family=Fraunces:opsz,wght@9..144,300..500&amp;family=JetBrains+Mono:wght@300;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="a1"></div><div class="a2"></div><div class="a3"></div></div>
+
+<section id="signin" class="signin" hidden>
+  <main class="pane signin-card">
+    <span class="orb big sky" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M5 3 2 6"/><path d="M19 3l3 3"/></svg></span>
+    <h1>Ringwise Remote</h1>
+    <p class="dim">Skip, move, snooze or dismiss your phone's alarms from here, while the phone charges in another room.</p>
+    <button id="google" class="google" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6.5a5.6 5.6 0 0 1-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.7z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.7-5H1.3v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.3 14.3a7.2 7.2 0 0 1 0-4.6V6.6H1.3a12 12 0 0 0 0 10.8l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4A12 12 0 0 0 1.3 6.6l4 3.1c.9-2.9 3.6-4.9 6.7-4.9z"/></svg>
+      Sign in with Google
+    </button>
+    <p id="signin-error" class="error" role="alert" hidden></p>
+    <p class="dim small">Use the account Ringwise syncs with. Only that account can see or change these alarms.</p>
+  </main>
+</section>
+
+<div id="app" class="shell" hidden>
+  <header class="top">
+    <div class="brand">
+      <span class="orb sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg></span>
+      <div><b>Ringwise</b><span class="dim">Remote</span></div>
+    </div>
+    <button id="new-alarm" class="newbtn" type="button" aria-controls="create" aria-expanded="false" aria-label="New alarm" title="New alarm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New alarm</span></button>
+    <button id="bell" class="bellbtn glass checking" type="button" data-alerts="toggle" aria-controls="alerts" aria-expanded="false" aria-label="Alerts"></button>
+    <button id="avatar" class="avatar glass" type="button" aria-haspopup="true" aria-expanded="false">?</button>
+    <div id="menu" class="menu frost" hidden>
+      <p id="menu-email" class="dim"></p>
+      <p class="menu-label dim">Appearance</p>
+      <div id="themes" class="themes" role="radiogroup" aria-label="Appearance"></div>
+      <button id="signout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <section id="create" class="create foldable alerts" aria-label="New alarm" inert>
+    <div class="fold"><div class="create-box pane">
+      <button id="create-close" class="close" type="button" aria-label="Close new alarm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <h2>New alarm</h2>
+      <div id="create-top"></div>
+      <form id="create-form" autocomplete="off"><input id="create-text" type="text" maxlength="300" enterkeyhint="go" autocapitalize="sentences" autocomplete="off" aria-label="New alarm" placeholder="e.g. tomorrow 7 am gym"><button id="create-check" class="btn primary" type="submit">Check</button></form>
+      <div id="create-below" aria-live="polite"></div>
+    </div></div>
+  </section>
+  <section id="alerts" class="alerts foldable" aria-live="polite"></section>
+  <section id="phone" class="phone pane" aria-live="polite"></section>
+  <section id="aipair" class="alerts" aria-live="polite"></section>
+  <main id="content"></main>
+  <p class="foot dim">Each change goes to the phone and the phone answers it. If you lose the connection, check the alarm before trying again. The phone confirms what it changed.</p>
+</div>
+
+<div id="toast" class="toast frost hide" role="status" aria-live="polite"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

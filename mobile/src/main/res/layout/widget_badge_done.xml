@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Added over a skipped card's icon. The launcher inflates changed cards afresh, so the first
+    display (triggered by setDisplayedChild) plays the pop-in on every Android version.
+-->
+<ViewFlipper xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_alarm_done"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:animateFirstView="true"
+    android:inAnimation="@anim/widget_check_pop">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_widget_done_check" />
+</ViewFlipper>

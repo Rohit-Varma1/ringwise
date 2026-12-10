@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The halo settles back behind the chip. -->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="850"
+    android:interpolator="@android:interpolator/fast_out_slow_in">
+    <scale
+        android:fromXScale="1.5"
+        android:fromYScale="1.5"
+        android:pivotX="50%"
+        android:pivotY="50%"
+        android:toXScale="0.9"
+        android:toYScale="0.9" />
+    <alpha
+        android:fromAlpha="1.0"
+        android:toAlpha="0.15" />
+</set>

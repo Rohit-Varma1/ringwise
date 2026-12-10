@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon "lime wave" foreground. Drawn centred on 0,0 at half scale inside the 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:translateX="54"
+        android:translateY="54">
+        <group>
+            <clip-path android:pathData="M-130,-130 L130,-130 L130,130 L-130,130 Z M47,0 a47,47 0 1,0 -94,0 a47,47 0 1,0 94,0 Z" />
+            <path
+                android:fillColor="#C6FF00"
+                android:pathData="M-47,-38 a13,13 0 1,1 26,0 a13,13 0 1,1 -26,0 Z" />
+            <path
+                android:fillColor="#C6FF00"
+                android:pathData="M21,-38 a13,13 0 1,1 26,0 a13,13 0 1,1 -26,0 Z" />
+        </group>
+        <path
+            android:pathData="M-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0 Z"
+            android:strokeColor="#C6FF00"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6" />
+        <path
+            android:pathData="M-28,0 L-18,0 L-12,-16 L-4,20 L4,-26 L12,14 L18,0 L28,0"
+            android:strokeColor="#FFFFFF"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5" />
+        <path
+            android:pathData="M-26,40 L-34,52"
+            android:strokeColor="#C6FF00"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6" />
+        <path
+            android:pathData="M26,40 L34,52"
+            android:strokeColor="#C6FF00"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="6" />
+    </group>
+</vector>

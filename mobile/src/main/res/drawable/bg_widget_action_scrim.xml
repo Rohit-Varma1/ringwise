@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A chip for the art designs that put colour behind the buttons (Aurora's glow, Tide's water):
+     the ghost chip's pale fill disappears on colour, so this one is a dark smoked fill. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#800B0F16" />
+    <corners android:radius="100dp" />
+</shape>

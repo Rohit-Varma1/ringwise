@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Peek line: while a tap-to-flip widget shows a later alarm, this line under it drains until the
+     widget goes back to the first one. A widget cannot set how long an animation lasts, so each
+     flipper below slides a strip off to the left in a fixed time (8, 30 or 120 seconds). The
+     renderer stretches that strip to several times the widget's width, with the line at its near
+     end, so the line is gone after exactly the time the return takes. Both widths are weight sums
+     the renderer sets, so nothing needs the widget's size. The flippers never flip by themselves:
+     showing a strip plays its slide, and showing the empty frame stops it. The track's dark groove
+     is a little taller than the line, so the line keeps an edge on a bright card. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_peek_line"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom"
+    android:paddingLeft="26dp"
+    android:paddingRight="26dp"
+    android:paddingBottom="4dp"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:id="@+id/widget_peek_span"
+        android:layout_width="match_parent"
+        android:layout_height="5dp"
+        android:background="@drawable/bg_widget_peek_track"
+        android:clipToOutline="true"
+        android:orientation="horizontal"
+        tools:targetApi="s">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ViewFlipper
+                android:id="@+id/widget_peek_drain_8"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:inAnimation="@anim/widget_peek_drain_8">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:id="@+id/widget_peek_strip_8"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="1dp">
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_height="3dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_peek_fill" />
+                </LinearLayout>
+            </ViewFlipper>
+
+            <ViewFlipper
+                android:id="@+id/widget_peek_drain_30"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:inAnimation="@anim/widget_peek_drain_30">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:id="@+id/widget_peek_strip_30"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="1dp">
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_height="3dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_peek_fill" />
+                </LinearLayout>
+            </ViewFlipper>
+
+            <ViewFlipper
+                android:id="@+id/widget_peek_drain_120"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:inAnimation="@anim/widget_peek_drain_120">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <LinearLayout
+                    android:id="@+id/widget_peek_strip_120"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="1dp">
+
+                    <ImageView
+                        android:layout_width="0dp"
+                        android:layout_height="3dp"
+                        android:layout_weight="1"
+                        android:contentDescription="@null"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/bg_widget_peek_fill" />
+                </LinearLayout>
+            </ViewFlipper>
+        </FrameLayout>
+    </LinearLayout>
+</FrameLayout>

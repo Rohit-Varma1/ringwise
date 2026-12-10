@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One card of Up Next's Swipe deck: its own glass (the stack moves each card on its own), and the
+     Deck's front card on it. The stack measures each card "at most" its share and ignores layout
+     params, so a card would shrink to its content (the delay grid is narrower than the buttons).
+     The huge minimum size makes every card take its whole share. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_swipe_card"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:minWidth="4000dp"
+    android:minHeight="4000dp">
+
+    <ImageView
+        android:id="@+id/widget_swipe_glass"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY" />
+
+    <FrameLayout
+        android:id="@+id/widget_swipe_card_slot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</FrameLayout>

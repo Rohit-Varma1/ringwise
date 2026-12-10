@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The band crosses the chip and stays parked past its far edge until the next pass. -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="800"
+    android:fillAfter="true"
+    android:fromXDelta="-75%p"
+    android:interpolator="@android:interpolator/fast_out_slow_in"
+    android:toXDelta="75%p" />

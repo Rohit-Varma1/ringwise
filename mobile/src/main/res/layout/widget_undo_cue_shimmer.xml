@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Undo cue, Shimmer: a band of light sweeps across the chip. The flipper is the chip's fill and clips
+     the band to its shape, which needs Android 12; older phones get Beat. It has one child, so each
+     flip replays the sweep. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_shimmer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:autoStart="true"
+        android:background="@drawable/bg_widget_undo_fill"
+        android:clipToOutline="true"
+        android:flipInterval="1400"
+        android:inAnimation="@anim/widget_undo_shimmer"
+        tools:targetApi="s">
+
+        <ImageView
+            android:layout_width="12dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:contentDescription="@null"
+            android:rotation="20"
+            android:scaleType="fitXY"
+            android:scaleY="1.6"
+            android:src="@drawable/bg_widget_undo_band" />
+    </ViewFlipper>
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_arrow_pop"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="center"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_check_pop">
+
+        <ImageView
+            android:id="@+id/widget_undo_arrow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_undo" />
+    </ViewFlipper>
+</FrameLayout>

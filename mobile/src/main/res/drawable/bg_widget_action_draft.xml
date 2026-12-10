@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The colour designs' chips (bg_widget_action_draft_fill) with a ripple under the finger. The
+     home screen draws it the moment the chip is pressed, before Ringwise hears of the tap. The mask
+     keeps it inside the pill at full strength: without one, Android dims it by the chip's 9% fill. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40FFFFFF">
+    <item android:drawable="@drawable/bg_widget_action_draft_fill" />
+    <item android:id="@android:id/mask">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFFFF" />
+            <corners android:radius="100dp" />
+        </shape>
+    </item>
+</ripple>

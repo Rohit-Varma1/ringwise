@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bricolage Grotesque (OFL), ExtraBold at the optical size of 64px digits, as browsers set it. -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+    <font
+        android:font="@font/bricolage_variable"
+        android:fontStyle="normal"
+        android:fontVariationSettings="'opsz' 64, 'wght' 800"
+        android:fontWeight="800" />
+</font-family>

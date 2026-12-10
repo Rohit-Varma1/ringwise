@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon "day night" foreground. Drawn centred on 0,0 at half scale inside the 108dp adaptive canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.5"
+        android:scaleY="0.5"
+        android:translateX="54"
+        android:translateY="54">
+        <path
+            android:fillColor="#F5E6C8"
+            android:pathData="M-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0 Z" />
+        <path
+            android:fillColor="#4B3A8C"
+            android:pathData="M0,-46 A46,46 0 0,1 0,46 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M23,-18 a3,3 0 1,1 6,0 a3,3 0 1,1 -6,0 Z" />
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M30,14 a2,2 0 1,1 4,0 a2,2 0 1,1 -4,0 Z" />
+        <path
+            android:fillColor="#FF8C42"
+            android:pathData="M-30,22 a6,6 0 1,1 12,0 a6,6 0 1,1 -12,0 Z" />
+        <path
+            android:pathData="M0,0 L0,-32"
+            android:strokeColor="#FF8C42"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5" />
+        <path
+            android:pathData="M0,0 L20,10"
+            android:strokeColor="#FF8C42"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:strokeWidth="5" />
+        <path
+            android:fillColor="#FF8C42"
+            android:pathData="M-5,0 a5,5 0 1,1 10,0 a5,5 0 1,1 -10,0 Z" />
+    </group>
+</vector>

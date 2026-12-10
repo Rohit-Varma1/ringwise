@@ -1,0 +1,450 @@
+[10:00] Set alarm at 9 AM to wake up => OK "Wake up · Aug 16 · 9:00 AM" ONCE; 09:00; label=Wake up; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 7:30 pm => OK "Voice alarm · Aug 15 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] wake me up at 6 am => OK "Wake me up · Aug 16 · 6:00 AM" ONCE; 06:00; label=Wake me up; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] alarm at 6.30 pm to cook dinner => OK "Cook dinner · Aug 15 · 6:30 PM" ONCE; 18:30; label=Cook dinner; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set an alarm for 7 pm => OK "Voice alarm · Aug 15 · 7:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set an alarm for 7:45 am to leave for work => OK "Leave for work · Aug 16 · 7:45 AM" ONCE; 07:45; label=Leave for work; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 7 p.m. to take medicine => OK "Take medicine · Aug 15 · 7:00 PM" ONCE; 19:00; label=Take medicine; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] alarm 7 pm take allergy medicine => OK "Take allergy medicine · Aug 15 · 7:00 PM" ONCE; 19:00; label=Take allergy medicine; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at 11:59 pm => OK "Voice alarm · Aug 15 · 11:59 PM" ONCE; 23:59; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at 12 am => OK "Voice alarm · Aug 16 · 12:00 AM" ONCE; 00:00; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 12 pm to eat lunch => OK "Eat lunch · Aug 15 · 12:00 PM" ONCE; 12:00; label=Eat lunch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] Set alarm at 8 PM to prepare Friday report => OK "Prepare friday report · Aug 15 · 8:00 PM" ONCE; 20:00; label=Prepare friday report; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm tomorrow at 6:45 am to catch the train => OK "Catch the train · Aug 16 · 6:45 AM" ONCE; 06:45; label=Catch the train; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm day after tomorrow at 5 pm => OK "Voice alarm · Aug 17 · 5:00 PM" ONCE; 17:00; label=Voice alarm; dates=[2026-08-17]; start=2026-08-17; end=FOREVER
+[10:00] set alarm on Monday at 8 am to call the bank => OK "Call the bank · Aug 17 · 8:00 AM" ONCE; 08:00; label=Call the bank; dates=[2026-08-17]; start=2026-08-17; end=FOREVER
+[10:00] set alarm on September 20th at 9 am to renew license => OK "Renew license · Sep 20 · 9:00 AM" ONCE; 09:00; label=Renew license; dates=[2026-09-20]; start=2026-09-20; end=FOREVER
+[10:00] set alarm on 20th September at 9 am => OK "Voice alarm · Sep 20 · 9:00 AM" ONCE; 09:00; label=Voice alarm; dates=[2026-09-20]; start=2026-09-20; end=FOREVER
+[10:00] Today at 9 AM to call dad => FAIL That time has already passed today
+[10:00] Today at 11 PM to call dad => OK "Call dad · Aug 15 · 11:00 PM" ONCE; 23:00; label=Call dad; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] Tomorrow at 7 to call dad => ASK 7 AM or PM?
+[10:00] set an alarm for 7 => ASK What time?
+[10:00] Set alarm tomorrow to call dad => ASK What time?
+[10:00] remind me to stretch => ASK What time?
+[10:00] set alarm => ASK What time?
+[10:00]  => FAIL I did not hear an alarm request
+[10:00] hello => ASK What time?
+[10:00] set alarm at 25 pm => FAIL Please say a time like 7:30 PM
+[10:00] Set an alarm in 20 minutes to check the oven => OK "Check the oven · In 20 minutes" COUNTDOWN; 10:00; label=Check the oven; countdown=20; end=FOREVER
+[10:00] in 5 minutes => OK "Voice alarm · In 5 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=5; end=FOREVER
+[10:00] set alarm in 1 hour => OK "Voice alarm · In 1 hour" COUNTDOWN; 10:00; label=Voice alarm; countdown=60; end=FOREVER
+[10:00] set alarm in 2 hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 10:00; label=Move the car; countdown=120; end=FOREVER
+[10:00] set alarm in 90 mins => OK "Voice alarm · In 90 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=90; end=FOREVER
+[10:00] remind me in 10 min to call mom => OK "Call mom · In 10 minutes" COUNTDOWN; 10:00; label=Call mom; countdown=10; end=FOREVER
+[10:00] set alarm in 0 minutes => FAIL Please use a countdown from 1 minute to 24 hours
+[10:00] set alarm in 1500 minutes => FAIL Please use a countdown from 1 minute to 24 hours
+[10:00] set alarm in 30 min at 7 pm => OK "7:00 PM · In 30 minutes" COUNTDOWN; 10:00; label=7:00 PM; countdown=30; end=FOREVER
+[10:00] set alarm for 15 min to take the bread out => OK "Take the bread out · In 15 minutes" COUNTDOWN; 10:00; label=Take the bread out; countdown=15; end=FOREVER
+[10:00] Set a 15 minute alarm to check the laundry => OK "Check the laundry · In 15 minutes" COUNTDOWN; 10:00; label=Check the laundry; countdown=15; end=FOREVER
+[10:00] set a 10-minute timer => OK "Voice alarm · In 10 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=10; end=FOREVER
+[10:00] alarm after 2 hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 10:00; label=Move the car; countdown=120; end=FOREVER
+[10:00] remind me 20 minutes from now to call mom => OK "Call mom · In 20 minutes" COUNTDOWN; 10:00; label=Call mom; countdown=20; end=FOREVER
+[10:00] set an alarm in an hour => OK "Voice alarm · In 1 hour" COUNTDOWN; 10:00; label=Voice alarm; countdown=60; end=FOREVER
+[10:00] set an alarm in half an hour => OK "Voice alarm · In 30 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=30; end=FOREVER
+[10:00] wake me up for 45 mins => OK "Wake me up · In 45 minutes" COUNTDOWN; 10:00; label=Wake me up; countdown=45; end=FOREVER
+[10:00] set alarm for 30 minutes => OK "Voice alarm · In 30 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=30; end=FOREVER
+[10:00] set timer for 5 minutes => OK "Timer · In 5 minutes" COUNTDOWN; 10:00; label=Timer; countdown=5; end=FOREVER
+[10:00] alarm for 1 hour => OK "Voice alarm · In 1 hour" COUNTDOWN; 10:00; label=Voice alarm; countdown=60; end=FOREVER
+[10:00] set alarm 10 minutes later => OK "Voice alarm · In 10 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=10; end=FOREVER
+[10:00] set alarm for half an hour to rest => OK "Rest · In 30 minutes" COUNTDOWN; 10:00; label=Rest; countdown=30; end=FOREVER
+[10:00] set alarm for 15 min to move the sprinkler => OK "Move the sprinkler · In 15 minutes" COUNTDOWN; 10:00; label=Move the sprinkler; countdown=15; end=FOREVER
+[10:00] set alarm for 15 minutes from now => OK "Voice alarm · In 15 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=15; end=FOREVER
+[10:00] set alarm 2 hours from now to check the laundry => OK "Check the laundry · In 2 hours" COUNTDOWN; 10:00; label=Check the laundry; countdown=120; end=FOREVER
+[10:00] set a reminder for 10 minutes to take out the trash => OK "Take out the trash · In 10 minutes" COUNTDOWN; 10:00; label=Take out the trash; countdown=10; end=FOREVER
+[10:00] start a 25 minute countdown => OK "Voice alarm · In 25 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=25; end=FOREVER
+[10:00] take a 20 min nap => OK "Nap · In 20 minutes" COUNTDOWN; 10:00; label=Nap; countdown=20; end=FOREVER
+[10:00] nap for 20 minutes => OK "Nap · In 20 minutes" COUNTDOWN; 10:00; label=Nap; countdown=20; end=FOREVER
+[10:00] set alarm to study for an hour => OK "Study · In 1 hour" COUNTDOWN; 10:00; label=Study; countdown=60; end=FOREVER
+[10:00] wake me in 8 hours => OK "Wake me · In 8 hours" COUNTDOWN; 10:00; label=Wake me; countdown=480; end=FOREVER
+[10:00] set alarm in 24 hours => OK "Voice alarm · In 24 hours" COUNTDOWN; 10:00; label=Voice alarm; countdown=1440; end=FOREVER
+[10:00] set alarm in 25 hours => FAIL Please use a countdown from 1 minute to 24 hours
+[10:00] alarm 15 min check the oven => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[10:00] 15 minutes => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[10:00] set alarm 20 minutes => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[10:00] set alarm for 1:55 pm => OK "Voice alarm · Aug 15 · 1:55 PM" ONCE; 13:55; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm for office hours => ASK What time?
+[10:00] remind me in the morning to call mom => ASK What time?
+[10:00] alarm in 5 => ASK What time?
+[10:00] set alarm for 5 => ASK What time?
+[10:00] remind me tomorrow at 5 pm to stretch for 15 minutes => OK "Stretch for 15 minutes · Aug 16 · 5:00 PM" ONCE; 17:00; label=Stretch for 15 minutes; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 9 am for 2 days => OK "2 days · Aug 16 · 9:00 AM" ONCE; 09:00; label=2 days; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 6 pm for 3 days to take antibiotics => OK "3 days to take antibiotics · Aug 15 · 6:00 PM" ONCE; 18:00; label=3 days to take antibiotics; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at 7 pm for 15 minutes of stretching => OK "15 minutes of stretching · Aug 15 · 7:00 PM" ONCE; 19:00; label=15 minutes of stretching; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm for 15 minutes at 7 pm => OK "15 minutes · Aug 15 · 7:00 PM" ONCE; 19:00; label=15 minutes; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me every day to walk for 30 minutes => ASK What time?
+[10:00] every day at 7 pm walk for 30 minutes => OK "Walk 30 minutes · Daily · 7:00 PM" DAILY; 19:00; label=Walk 30 minutes; everyDays=1; start=2026-08-15; end=FOREVER
+[10:00] set alarm every monday to practice for 20 minutes => ASK What time?
+[10:00] tomorrow at 9 am meditate for 10 minutes => OK "Meditate 10 minutes · Aug 16 · 9:00 AM" ONCE; 09:00; label=Meditate 10 minutes; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm today for 15 minutes => ASK What time?
+[10:00] set alarm tomorrow for 15 minutes => ASK What time?
+[10:00] Set a daily alarm at 7 PM to prepare tomorrow's lunch => OK "Prepare tomorrow's lunch · Daily · 7:00 PM" DAILY; 19:00; label=Prepare tomorrow's lunch; everyDays=1; start=2026-08-15; end=FOREVER
+[10:00] Set a daily alarm to prepare tomorrow's lunch => ASK What time?
+[10:00] Set a daily alarm at 1 PM to do brush => OK "Do brush · Daily · 1:00 PM" DAILY; 13:00; label=Do brush; everyDays=1; start=2026-08-15; end=FOREVER
+[10:00] every day at 9 pm to take medicine => OK "Take medicine · Daily · 9:00 PM" DAILY; 21:00; label=Take medicine; everyDays=1; start=2026-08-15; end=FOREVER
+[10:00] daily at 8 am => OK "Voice alarm · Daily · 8:00 AM" DAILY; 08:00; label=Voice alarm; everyDays=1; start=2026-08-15; end=FOREVER
+[10:00] every other day at 8 pm => OK "Voice alarm · Every 2 days · 8:00 PM" DAILY; 20:00; label=Voice alarm; everyDays=2; start=2026-08-15; end=FOREVER
+[10:00] Set an alarm every other day at 7 PM to water the ferns => OK "Water the ferns · Every 2 days · 7:00 PM" DAILY; 19:00; label=Water the ferns; everyDays=2; start=2026-08-15; end=FOREVER
+[10:00] Set alarm every 3 days at 5 PM to get 300 forms from Sam => OK "Get 300 forms from sam · Every 3 days · 5:00 PM" DAILY; 17:00; label=Get 300 forms from sam; everyDays=3; start=2026-08-15; end=FOREVER
+[10:00] Set an alarm every Monday Wednesday and Friday at 8 AM to exercise => OK "Exercise · Mon Wed Fri · 8:00 AM" WEEKLY; 08:00; label=Exercise; days=[MONDAY, WEDNESDAY, FRIDAY]; everyWeeks=1; end=FOREVER
+[10:00] Remind me to submit timesheet weekdays at 4:30 PM => OK "Submit timesheet · Mon Tue Wed Thu Fri · 4:30 PM" WEEKLY; 16:30; label=Submit timesheet; days=[MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY]; everyWeeks=1; end=FOREVER
+[10:00] every weekend at 9 am => OK "Voice alarm · Sat Sun · 9:00 AM" WEEKLY; 09:00; label=Voice alarm; days=[SATURDAY, SUNDAY]; everyWeeks=1; end=FOREVER
+[10:00] every saturday at 10 am to clean the house => OK "Clean the house · Sat · 10:00 AM" WEEKLY; 10:00; label=Clean the house; days=[SATURDAY]; everyWeeks=1; end=FOREVER
+[10:00] every other monday at 9 am => OK "Voice alarm · Mon · every 2 weeks · 9:00 AM" WEEKLY; 09:00; label=Voice alarm; days=[MONDAY]; everyWeeks=2; end=FOREVER
+[10:00] every sunday at 8 pm to plan the week => OK "Plan the week · Sun · 8:00 PM" WEEKLY; 20:00; label=Plan the week; days=[SUNDAY]; everyWeeks=1; end=FOREVER
+[10:00] Every month on the 1st, 2nd and 3rd at 9 AM to pay rent => OK "Pay rent · Monthly · 1, 2, 3 · 9:00 AM" MONTHLY; 09:00; label=Pay rent; DAY_OF_MONTH; days=[1, 2, 3]; everyMonths=1; end=FOREVER
+[10:00] every month on the 15th at 9 am to pay rent => OK "Pay rent · Monthly · 15 · 9:00 AM" MONTHLY; 09:00; label=Pay rent; DAY_OF_MONTH; days=[15]; everyMonths=1; end=FOREVER
+[10:00] Set an alarm monthly on the 5th, 12th and 29th at 8 PM to check supplies => OK "Check supplies · Monthly · 5, 12, 29 · 8:00 PM" MONTHLY; 20:00; label=Check supplies; DAY_OF_MONTH; days=[5, 12, 29]; everyMonths=1; end=FOREVER
+[10:00] Set an alarm monthly on the last Friday at 6 PM to review budget => OK "Review budget · Monthly · Last Friday · 6:00 PM" MONTHLY; 18:00; label=Review budget; NTH_WEEKDAY; ordinal=-1 FRIDAY; everyMonths=1; end=FOREVER
+[10:00] Set an alarm on the first Monday of every month at 8 AM to submit report => OK "Submit report · Monthly · First Monday · 8:00 AM" MONTHLY; 08:00; label=Submit report; NTH_WEEKDAY; ordinal=1 MONDAY; everyMonths=1; end=FOREVER
+[10:00] Set a monthly alarm at 5 PM to pay monthly bill due on 6th => FAIL Please say which dates of the month
+[10:00] Set alarm 16th and 17th of every month at 8 PM to do something => OK "Do something · Monthly · 16, 17 · 8:00 PM" MONTHLY; 20:00; label=Do something; DAY_OF_MONTH; days=[16, 17]; everyMonths=1; end=FOREVER
+[10:00] Set alarm sixteen and seventeen of every month at 8 PM to do something => OK "Do something · Monthly · 16, 17 · 8:00 PM" MONTHLY; 20:00; label=Do something; DAY_OF_MONTH; days=[16, 17]; everyMonths=1; end=FOREVER
+[10:00] Set alarm sixteenth and seventeenth each month at 8 PM to do something => OK "Do something · Monthly · 16, 17 · 8:00 PM" MONTHLY; 20:00; label=Do something; DAY_OF_MONTH; days=[16, 17]; everyMonths=1; end=FOREVER
+[10:00] Set alarm 3 4 5 of every month at 6 PM to pay Water bill due on 6th => OK "Pay water bill due on 6th · Monthly · 3, 4, 5 · 6:00 PM" MONTHLY; 18:00; label=Pay water bill due on 6th; DAY_OF_MONTH; days=[3, 4, 5]; everyMonths=1; end=FOREVER
+[10:00] Set a daily alarm every month on the 1st at 7 PM to check medicine => FAIL I heard more than one repeat schedule. Please choose one recurrence
+[10:00] Every year on April 9 and 10 at 9 AM to renew the parking permit => OK "Renew the parking permit · Every Apr · 9, 10 · 9:00 AM" YEARLY; 09:00; label=Renew the parking permit; month=APRIL; days=[9, 10]; end=FOREVER
+[10:00] every year on december 25 at 8 am => OK "Voice alarm · Every Dec · 25 · 8:00 AM" YEARLY; 08:00; label=Voice alarm; month=DECEMBER; days=[25]; end=FOREVER
+[10:00] Set alarm today, tomorrow and day after tomorrow to charge car at 11 PM => OK "Charge car · Aug 15–17 · 11:00 PM" SPECIFIC_DATES; 23:00; label=Charge car; dates=[2026-08-15, 2026-08-16, 2026-08-17]; start=2026-08-15; end=FOREVER
+[10:00] Set alarm tomorrow 11:00 a.m. and 6:00 p.m. to get package from Post O => OK "Get package from post o · 2 alarms · Aug 16 · 11:00 AM, 6:00 PM" ONCE; 11:00; label=Get package from post o; dates=[2026-08-16]; start=2026-08-16; end=FOREVER | ONCE; 18:00; label=Get package from post o; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] Set alarm tomorrow at 7 PM or 8 PM to check medicine => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] set alarm at 7 pm and 8 pm => OK "Voice alarm · 2 alarms · Aug 15 · 7:00 PM, 8:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER | ONCE; 20:00; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm Sunday morning 8:15 a.m. for Tailor appointment at 10:00 a.m. => OK "Tailor appointment at 10:00 AM · Aug 16 · 8:15 AM" ONCE; 08:15; label=Tailor appointment at 10:00 AM; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm today 5:00 p.m. and tomorrow 9:00 a.m. to pick up dry cleaning fro => OK "Pick up dry cleaning fro · 2 alarms · Aug 15 5:00 PM, Aug 16 9:00 AM" ONCE; 17:00; label=Pick up dry cleaning fro; dates=[2026-08-15]; start=2026-08-15; end=FOREVER | ONCE; 09:00; label=Pick up dry cleaning fro; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm 6 pm today and 10 am tomorrow to pick up package => OK "Pick up package · 2 alarms · Aug 15 6:00 PM, Aug 16 10:00 AM" ONCE; 18:00; label=Pick up package; dates=[2026-08-15]; start=2026-08-15; end=FOREVER | ONCE; 10:00; label=Pick up package; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm 6 pm and tomorrow 10 am to pick up package => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] set alarm 6 am to leave for the 9 am flight => OK "Leave for the 9:00 AM flight · Aug 16 · 6:00 AM" ONCE; 06:00; label=Leave for the 9:00 AM flight; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm 6 am to leave for the 9 am flight to denver => OK "Leave for the 9:00 AM flight to denver · Aug 16 · 6:00 AM" ONCE; 06:00; label=Leave for the 9:00 AM flight to denver; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 7 pm for medicine or 8 pm => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] set alarm at 7 am for medicine and 8 pm => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm at 7 AM for medicine and again at 8 PM => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm at 7 AM for weekdays and weekends at 9 AM => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm at 7 AM for tailor appointment at 9 AM and set another alarm at noon => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm at 7 AM for medicine at 8 PM too => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm at 7 AM for my first dose at 8 PM for my second dose => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm at 7 AM for medicine at 8 PM, to take the second dose => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] set alarm today 6 pm and tomorrow 10 am to pick up package from locker 24 => OK "Pick up package from locker 24 · 2 alarms · Aug 15 6:00 PM, Aug 16 10:00 AM" ONCE; 18:00; label=Pick up package from locker 24; dates=[2026-08-15]; start=2026-08-15; end=FOREVER | ONCE; 10:00; label=Pick up package from locker 24; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm sunday 7:30 am for tailor appointment at 9 am in suite 3 => OK "Tailor appointment at 9:00 AM in suite 3 · Aug 16 · 7:30 AM" ONCE; 07:30; label=Tailor appointment at 9:00 AM in suite 3; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] Set alarm at 7 AM for the tailor appointment at 9 AM every Sunday => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm today 6 PM and tomorrow 10 AM to take medicine every week => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm today 6 PM and tomorrow 10 AM to pick up package and at 11 for lunch => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set an alarm tomorrow and every Friday at 7 PM to check medicine => FAIL I heard both specific dates and a repeating schedule. Please choose one
+[10:00] Set alarm at 8:30 PM to go team meeting repeat every 15 minutes a total of four count => OK "Go team meeting · Every 15 min · 4 occurrences · 8:30 PM" FIXED_INTERVAL; 20:30; label=Go team meeting; everyMinutes=15; start=2026-08-15; end=AFTER_COUNT x4
+[10:00] Set alarm at 8:30 PM to go team meeting repeat 15 minutes total of friday count => OK "Go team meeting · Every 15 min · 4 occurrences · 8:30 PM" FIXED_INTERVAL; 20:30; label=Go team meeting; everyMinutes=15; start=2026-08-15; end=AFTER_COUNT x4
+[10:00] Set alarm Sunday 10:30 AM to go to tailor and repeat every 15 min for 3 times => OK "Go to tailor · Every 15 min · 3 occurrences · 10:30 AM" FIXED_INTERVAL; 10:30; label=Go to tailor; everyMinutes=15; start=2026-08-16; end=AFTER_COUNT x3
+[10:00] Set alarm Sunday 7:30 AM for tailor appointment at 9 AM and repeat every 15 min for 3 times => FAIL I heard more than one alarm time. Please say one time per request
+[10:00] Set alarm every 15 minutes on Friday at 8:30 PM to check medicine => ASK How many times should it ring?
+[10:00] every 10 minutes 6 times starting at 9 pm => OK "Voice alarm · Every 10 min · 6 occurrences · 9:00 PM" FIXED_INTERVAL; 21:00; label=Voice alarm; everyMinutes=10; start=2026-08-15; end=AFTER_COUNT x6
+[10:00] every 30 minutes for 4 times => ASK What time?
+[10:00] repeat every 1 hour 3 times at 8 am => OK "Voice alarm · Every 60 min · 3 occurrences · 8:00 AM" FIXED_INTERVAL; 08:00; label=Voice alarm; everyMinutes=60; start=2026-08-16; end=AFTER_COUNT x3
+[10:00] every 15 minutes => ASK How many times should it ring?
+[10:00] Set alarm in 2 hours repeat every 45 minutes to pick up parcel from locker total 5 times => OK "Pick up parcel from locker · Every 45 min · 5 occurrences · 12:00 PM" FIXED_INTERVAL; 12:00; label=Pick up parcel from locker; everyMinutes=45; start=2026-08-15; end=AFTER_COUNT x5
+[10:00] set alarm after 30 minutes and every 10 minutes 3 times to check oven => OK "Check oven · Every 10 min · 3 occurrences · 10:30 AM" FIXED_INTERVAL; 10:30; label=Check oven; everyMinutes=10; start=2026-08-15; end=AFTER_COUNT x3
+[10:00] Set alarm every other day at 8 PM until September 20th to return Pixel phone => OK "Return pixel phone · Every 2 days · Until Sep 20 · 8:00 PM" DAILY; 20:00; label=Return pixel phone; everyDays=2; start=2026-08-15; end=ON_DATE 2026-09-20
+[10:00] Set alarm every other day till 20th September return Pixel phone => ASK What time?
+[10:00] Set alarm every other day till 20th of September to return Pixel phone => ASK What time?
+[10:00] Set alarm starting February 15th 2027 for 6 days to cancel Magazine Plus me => ASK What time?
+[10:00] Set alarm starting February 15th 2028 at 6 PM to renew subscription => OK "Renew subscription · Feb 15 · 6:00 PM" ONCE; 18:00; label=Renew subscription; dates=[2028-02-15]; start=2028-02-15; end=FOREVER
+[10:00] starting tomorrow for 5 days at 7 am to take antibiotics => OK "Take antibiotics · Aug 16–20 · 7:00 AM" SPECIFIC_DATES; 07:00; label=Take antibiotics; dates=[2026-08-16, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20]; start=2026-08-16; end=FOREVER
+[10:00] every day at 9 pm until october 30th => OK "Voice alarm · Daily · Until Oct 30 · 9:00 PM" DAILY; 21:00; label=Voice alarm; everyDays=1; start=2026-08-15; end=ON_DATE 2026-10-30
+[10:00] remind me in six hours to add milk in google keeps list => OK "Add milk in google keeps list · In 6 hours" COUNTDOWN; 10:00; label=Add milk in google keeps list; countdown=360; end=FOREVER
+[10:00] set alarm in twenty five minutes => OK "Voice alarm · In 25 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=25; end=FOREVER
+[10:00] set alarm in twenty-five minutes to check the oven => OK "Check the oven · In 25 minutes" COUNTDOWN; 10:00; label=Check the oven; countdown=25; end=FOREVER
+[10:00] remind me in ninety minutes to call mom => OK "Call mom · In 90 minutes" COUNTDOWN; 10:00; label=Call mom; countdown=90; end=FOREVER
+[10:00] set alarm in a hundred and twenty minutes => OK "Voice alarm · In 2 hours" COUNTDOWN; 10:00; label=Voice alarm; countdown=120; end=FOREVER
+[10:00] set alarm for two hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 10:00; label=Move the car; countdown=120; end=FOREVER
+[10:00] alarm after three hours => OK "Voice alarm · In 3 hours" COUNTDOWN; 10:00; label=Voice alarm; countdown=180; end=FOREVER
+[10:00] remind me in an hour and a half to stretch => OK "Stretch · In 90 minutes" COUNTDOWN; 10:00; label=Stretch; countdown=90; end=FOREVER
+[10:00] set alarm in one and a half hours => OK "Voice alarm · In 90 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=90; end=FOREVER
+[10:00] set alarm in 2 and a half hours => OK "Voice alarm · In 150 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=150; end=FOREVER
+[10:00] set alarm in two hours and thirty minutes to check the laundry => OK "Check the laundry · In 150 minutes" COUNTDOWN; 10:00; label=Check the laundry; countdown=150; end=FOREVER
+[10:00] set alarm in an hour and fifteen minutes => OK "Voice alarm · In 75 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=75; end=FOREVER
+[10:00] set alarm in 1 hour 30 minutes => OK "Voice alarm · In 90 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=90; end=FOREVER
+[10:00] set alarm in 1.5 hours => OK "Voice alarm · In 90 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=90; end=FOREVER
+[10:00] set alarm in a couple of hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 10:00; label=Move the car; countdown=120; end=FOREVER
+[10:00] set alarm in a quarter of an hour => OK "Voice alarm · In 15 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=15; end=FOREVER
+[10:00] set alarm in three quarters of an hour => OK "Voice alarm · In 45 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=45; end=FOREVER
+[10:00] set alarm in a half hour => OK "Voice alarm · In 30 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=30; end=FOREVER
+[10:00] remind me in a minute to check the door => OK "Check the door · In 1 minute" COUNTDOWN; 10:00; label=Check the door; countdown=1; end=FOREVER
+[10:00] set a fifteen minute timer => OK "Voice alarm · In 15 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=15; end=FOREVER
+[10:00] take a twenty minute nap => OK "Nap · In 20 minutes" COUNTDOWN; 10:00; label=Nap; countdown=20; end=FOREVER
+[10:00] set alarm ten minutes from now => OK "Voice alarm · In 10 minutes" COUNTDOWN; 10:00; label=Voice alarm; countdown=10; end=FOREVER
+[10:00] set alarm twenty minutes => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[10:00] set alarm in thirty hours => FAIL Please use a countdown from 1 minute to 24 hours
+[10:00] every two hours for three times at 8 am => OK "Voice alarm · Every 120 min · 3 occurrences · 8:00 AM" FIXED_INTERVAL; 08:00; label=Voice alarm; everyMinutes=120; start=2026-08-16; end=AFTER_COUNT x3
+[10:00] every hour and a half for 4 times => ASK What time?
+[10:00] set alarm at seven pm to check medicine => OK "Check medicine · Aug 15 · 7:00 PM" ONCE; 19:00; label=Check medicine; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven thirty pm => OK "Voice alarm · Aug 15 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven oh five a.m. => OK "Voice alarm · Aug 16 · 7:05 AM" ONCE; 07:05; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 7 30 pm to call mom => OK "Call mom · Aug 15 · 7:30 PM" ONCE; 19:30; label=Call mom; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at 730 pm => OK "Voice alarm · Aug 15 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at 7.30 pm => OK "Voice alarm · Aug 15 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven o'clock pm => OK "Voice alarm · Aug 15 · 7:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven in the morning to take pills => OK "Take pills · Aug 16 · 7:00 AM" ONCE; 07:00; label=Take pills; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm for 6:30 in the evening => OK "Voice alarm · Aug 15 · 6:30 PM" ONCE; 18:30; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven to take pills => ASK 7 AM or PM?
+[10:00] set alarm at seven thirty tomorrow => ASK 7:30 AM or PM?
+[10:00] set alarm june 14 10 pm to pay rent => OK "Pay rent · Jun 14 · 10:00 PM" ONCE; 22:00; label=Pay rent; dates=[2027-06-14]; start=2027-06-14; end=FOREVER
+[10:00] remind me at 8 am to take two in the morning => OK "Take two in the morning · Aug 16 · 8:00 AM" ONCE; 08:00; label=Take two in the morning; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] remind me to eat at five guys => ASK 5 AM or PM?
+[10:00] Uber 18th 19th 20th 21st for cloud reset => ASK What time?
+[10:00] set alarm 18th 19th 20th 21st at 9 am for claude reset => OK "Claude reset · Aug 18–21 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Claude reset; dates=[2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21]; start=2026-08-18; end=FOREVER
+[10:00] set alarm on the 18th at 9 am for claude reset => OK "Claude reset · Aug 18 · 9:00 AM" ONCE; 09:00; label=Claude reset; dates=[2026-08-18]; start=2026-08-18; end=FOREVER
+[10:00] set alarm on the 5th at 9 am => OK "Voice alarm · Sep 5 · 9:00 AM" ONCE; 09:00; label=Voice alarm; dates=[2026-09-05]; start=2026-09-05; end=FOREVER
+[10:00] set alarm on the 31st and the 2nd at 9 am to pay rent => OK "Pay rent · Aug 31, Sep 2 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Pay rent; dates=[2026-08-31, 2026-09-02]; start=2026-08-31; end=FOREVER
+[10:00] set alarm on the eighteenth at 9 am => OK "Voice alarm · Aug 18 · 9:00 AM" ONCE; 09:00; label=Voice alarm; dates=[2026-08-18]; start=2026-08-18; end=FOREVER
+[10:00] set alarm at 9 am first aid class => OK "First aid class · Aug 16 · 9:00 AM" ONCE; 09:00; label=First aid class; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at 7 pm for 20th century film night => OK "20th century film night · Aug 15 · 7:00 PM" ONCE; 19:00; label=20th century film night; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at 9 am on the second floor => OK "The second floor · Aug 16 · 9:00 AM" ONCE; 09:00; label=The second floor; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] Uber 18th 19th 20th 21st for cloud reset + [9 am] => OK "Cloud reset · Aug 18–21 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Cloud reset; dates=[2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21]; start=2026-08-18; end=FOREVER
+[10:00] Uber 18th 19th 20th 21st for cloud reset + [nine] => ASK 9 AM or PM?
+[10:00] Uber 18th 19th 20th 21st for cloud reset + [nine, in the morning] => OK "Cloud reset · Aug 18–21 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Cloud reset; dates=[2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21]; start=2026-08-18; end=FOREVER
+[10:00] Uber 18th 19th 20th 21st for cloud reset + [in 20 minutes] => ASK What clock time, like 9 AM?
+[10:00] set alarm October 18th 19th 20th 21st for claude reset + [7:30 p.m.] => OK "Claude reset · Oct 18–21 · 7:30 PM" SPECIFIC_DATES; 19:30; label=Claude reset; dates=[2026-10-18, 2026-10-19, 2026-10-20, 2026-10-21]; start=2026-10-18; end=FOREVER
+[10:00] remind me to stretch + [now] => OK "Stretch · Aug 15 · 10:01 AM · request time" ONCE; 10:01; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me to stretch + [20 minutes] => OK "Stretch · In 20 minutes" COUNTDOWN; 10:00; label=Stretch; countdown=20; end=FOREVER
+[10:00] remind me to stretch + [in an hour and a half] => OK "Stretch · In 90 minutes" COUNTDOWN; 10:00; label=Stretch; countdown=90; end=FOREVER
+[10:00] remind me to stretch + [seven thirty tonight] => OK "Stretch · Aug 15 · 7:30 PM" ONCE; 19:30; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me to stretch + [at 6] => ASK 6 AM or PM?
+[10:00] remind me to stretch + [at 6, evening] => OK "Stretch · Aug 15 · 6:00 PM" ONCE; 18:00; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me to stretch + [banana] => ASK What time, like 9 AM?
+[10:00] remind me to stretch + [1530] => OK "Stretch · Aug 15 · 3:30 PM" ONCE; 15:30; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me to stretch + [noon] => OK "Stretch · Aug 15 · 12:00 PM" ONCE; 12:00; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me to stretch + [30 hours] => ASK Please use 1 minute to 24 hours. What time?
+[10:00] set alarm at seven to take pills + [pm] => OK "Take pills · Aug 15 · 7:00 PM" ONCE; 19:00; label=Take pills; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven to take pills + [in the morning] => OK "Take pills · Aug 16 · 7:00 AM" ONCE; 07:00; label=Take pills; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm at seven to take pills + [7 pm] => OK "Take pills · Aug 15 · 7:00 PM" ONCE; 19:00; label=Take pills; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven to take pills + [what] => ASK 7 AM or PM?
+[10:00] set alarm at 7:30 tomorrow + [evening] => OK "Voice alarm · Aug 16 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] remind me every day to walk + [in 20 minutes] => ASK What clock time, like 9 AM?
+[10:00] remind me every day to walk + [6 am] => OK "Walk · Daily · 6:00 AM" DAILY; 06:00; label=Walk; everyDays=1; start=2026-08-15; end=FOREVER
+[10:00] set alarm tomorrow for claude reset + [9, a.m.] => OK "Claude reset · Aug 16 · 9:00 AM" ONCE; 09:00; label=Claude reset; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[10:00] set alarm + [7 pm] => OK "Voice alarm · Aug 15 · 7:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me to stretch + [banana, nine] => ASK 9 AM or PM?
+[10:00] remind me to stretch + [banana, nine, p.m.] => OK "Stretch · Aug 15 · 9:00 PM" ONCE; 21:00; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] remind me to stretch + [banana, 7 pm] => OK "Stretch · Aug 15 · 7:00 PM" ONCE; 19:00; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[10:00] set alarm at seven to take pills + [what, evening] => OK "Take pills · Aug 15 · 7:00 PM" ONCE; 19:00; label=Take pills; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[21:30] Set alarm at 9 AM to wake up => OK "Wake up · Aug 16 · 9:00 AM" ONCE; 09:00; label=Wake up; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 7:30 pm => OK "Voice alarm · Aug 16 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] wake me up at 6 am => OK "Wake me up · Aug 16 · 6:00 AM" ONCE; 06:00; label=Wake me up; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] alarm at 6.30 pm to cook dinner => OK "Cook dinner · Aug 16 · 6:30 PM" ONCE; 18:30; label=Cook dinner; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set an alarm for 7 pm => OK "Voice alarm · Aug 16 · 7:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set an alarm for 7:45 am to leave for work => OK "Leave for work · Aug 16 · 7:45 AM" ONCE; 07:45; label=Leave for work; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 7 p.m. to take medicine => OK "Take medicine · Aug 16 · 7:00 PM" ONCE; 19:00; label=Take medicine; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] alarm 7 pm take allergy medicine => OK "Take allergy medicine · Aug 16 · 7:00 PM" ONCE; 19:00; label=Take allergy medicine; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 11:59 pm => OK "Voice alarm · Aug 15 · 11:59 PM" ONCE; 23:59; label=Voice alarm; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[21:30] set alarm at 12 am => OK "Voice alarm · Aug 16 · 12:00 AM" ONCE; 00:00; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 12 pm to eat lunch => OK "Eat lunch · Aug 16 · 12:00 PM" ONCE; 12:00; label=Eat lunch; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] Set alarm at 8 PM to prepare Friday report => OK "Prepare friday report · Aug 16 · 8:00 PM" ONCE; 20:00; label=Prepare friday report; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm tomorrow at 6:45 am to catch the train => OK "Catch the train · Aug 16 · 6:45 AM" ONCE; 06:45; label=Catch the train; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm day after tomorrow at 5 pm => OK "Voice alarm · Aug 17 · 5:00 PM" ONCE; 17:00; label=Voice alarm; dates=[2026-08-17]; start=2026-08-17; end=FOREVER
+[21:30] set alarm on Monday at 8 am to call the bank => OK "Call the bank · Aug 17 · 8:00 AM" ONCE; 08:00; label=Call the bank; dates=[2026-08-17]; start=2026-08-17; end=FOREVER
+[21:30] set alarm on September 20th at 9 am to renew license => OK "Renew license · Sep 20 · 9:00 AM" ONCE; 09:00; label=Renew license; dates=[2026-09-20]; start=2026-09-20; end=FOREVER
+[21:30] set alarm on 20th September at 9 am => OK "Voice alarm · Sep 20 · 9:00 AM" ONCE; 09:00; label=Voice alarm; dates=[2026-09-20]; start=2026-09-20; end=FOREVER
+[21:30] Today at 9 AM to call dad => FAIL That time has already passed today
+[21:30] Today at 11 PM to call dad => OK "Call dad · Aug 15 · 11:00 PM" ONCE; 23:00; label=Call dad; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[21:30] Tomorrow at 7 to call dad => ASK 7 AM or PM?
+[21:30] set an alarm for 7 => ASK What time?
+[21:30] Set alarm tomorrow to call dad => ASK What time?
+[21:30] remind me to stretch => ASK What time?
+[21:30] set alarm => ASK What time?
+[21:30]  => FAIL I did not hear an alarm request
+[21:30] hello => ASK What time?
+[21:30] set alarm at 25 pm => FAIL Please say a time like 7:30 PM
+[21:30] Set an alarm in 20 minutes to check the oven => OK "Check the oven · In 20 minutes" COUNTDOWN; 21:30; label=Check the oven; countdown=20; end=FOREVER
+[21:30] in 5 minutes => OK "Voice alarm · In 5 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=5; end=FOREVER
+[21:30] set alarm in 1 hour => OK "Voice alarm · In 1 hour" COUNTDOWN; 21:30; label=Voice alarm; countdown=60; end=FOREVER
+[21:30] set alarm in 2 hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 21:30; label=Move the car; countdown=120; end=FOREVER
+[21:30] set alarm in 90 mins => OK "Voice alarm · In 90 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=90; end=FOREVER
+[21:30] remind me in 10 min to call mom => OK "Call mom · In 10 minutes" COUNTDOWN; 21:30; label=Call mom; countdown=10; end=FOREVER
+[21:30] set alarm in 0 minutes => FAIL Please use a countdown from 1 minute to 24 hours
+[21:30] set alarm in 1500 minutes => FAIL Please use a countdown from 1 minute to 24 hours
+[21:30] set alarm in 30 min at 7 pm => OK "7:00 PM · In 30 minutes" COUNTDOWN; 21:30; label=7:00 PM; countdown=30; end=FOREVER
+[21:30] set alarm for 15 min to take the bread out => OK "Take the bread out · In 15 minutes" COUNTDOWN; 21:30; label=Take the bread out; countdown=15; end=FOREVER
+[21:30] Set a 15 minute alarm to check the laundry => OK "Check the laundry · In 15 minutes" COUNTDOWN; 21:30; label=Check the laundry; countdown=15; end=FOREVER
+[21:30] set a 10-minute timer => OK "Voice alarm · In 10 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=10; end=FOREVER
+[21:30] alarm after 2 hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 21:30; label=Move the car; countdown=120; end=FOREVER
+[21:30] remind me 20 minutes from now to call mom => OK "Call mom · In 20 minutes" COUNTDOWN; 21:30; label=Call mom; countdown=20; end=FOREVER
+[21:30] set an alarm in an hour => OK "Voice alarm · In 1 hour" COUNTDOWN; 21:30; label=Voice alarm; countdown=60; end=FOREVER
+[21:30] set an alarm in half an hour => OK "Voice alarm · In 30 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=30; end=FOREVER
+[21:30] wake me up for 45 mins => OK "Wake me up · In 45 minutes" COUNTDOWN; 21:30; label=Wake me up; countdown=45; end=FOREVER
+[21:30] set alarm for 30 minutes => OK "Voice alarm · In 30 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=30; end=FOREVER
+[21:30] set timer for 5 minutes => OK "Timer · In 5 minutes" COUNTDOWN; 21:30; label=Timer; countdown=5; end=FOREVER
+[21:30] alarm for 1 hour => OK "Voice alarm · In 1 hour" COUNTDOWN; 21:30; label=Voice alarm; countdown=60; end=FOREVER
+[21:30] set alarm 10 minutes later => OK "Voice alarm · In 10 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=10; end=FOREVER
+[21:30] set alarm for half an hour to rest => OK "Rest · In 30 minutes" COUNTDOWN; 21:30; label=Rest; countdown=30; end=FOREVER
+[21:30] set alarm for 15 min to move the sprinkler => OK "Move the sprinkler · In 15 minutes" COUNTDOWN; 21:30; label=Move the sprinkler; countdown=15; end=FOREVER
+[21:30] set alarm for 15 minutes from now => OK "Voice alarm · In 15 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=15; end=FOREVER
+[21:30] set alarm 2 hours from now to check the laundry => OK "Check the laundry · In 2 hours" COUNTDOWN; 21:30; label=Check the laundry; countdown=120; end=FOREVER
+[21:30] set a reminder for 10 minutes to take out the trash => OK "Take out the trash · In 10 minutes" COUNTDOWN; 21:30; label=Take out the trash; countdown=10; end=FOREVER
+[21:30] start a 25 minute countdown => OK "Voice alarm · In 25 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=25; end=FOREVER
+[21:30] take a 20 min nap => OK "Nap · In 20 minutes" COUNTDOWN; 21:30; label=Nap; countdown=20; end=FOREVER
+[21:30] nap for 20 minutes => OK "Nap · In 20 minutes" COUNTDOWN; 21:30; label=Nap; countdown=20; end=FOREVER
+[21:30] set alarm to study for an hour => OK "Study · In 1 hour" COUNTDOWN; 21:30; label=Study; countdown=60; end=FOREVER
+[21:30] wake me in 8 hours => OK "Wake me · In 8 hours" COUNTDOWN; 21:30; label=Wake me; countdown=480; end=FOREVER
+[21:30] set alarm in 24 hours => OK "Voice alarm · In 24 hours" COUNTDOWN; 21:30; label=Voice alarm; countdown=1440; end=FOREVER
+[21:30] set alarm in 25 hours => FAIL Please use a countdown from 1 minute to 24 hours
+[21:30] alarm 15 min check the oven => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[21:30] 15 minutes => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[21:30] set alarm 20 minutes => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[21:30] set alarm for 1:55 pm => OK "Voice alarm · Aug 16 · 1:55 PM" ONCE; 13:55; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm for office hours => ASK What time?
+[21:30] remind me in the morning to call mom => ASK What time?
+[21:30] alarm in 5 => ASK What time?
+[21:30] set alarm for 5 => ASK What time?
+[21:30] remind me tomorrow at 5 pm to stretch for 15 minutes => OK "Stretch for 15 minutes · Aug 16 · 5:00 PM" ONCE; 17:00; label=Stretch for 15 minutes; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 9 am for 2 days => OK "2 days · Aug 16 · 9:00 AM" ONCE; 09:00; label=2 days; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 6 pm for 3 days to take antibiotics => OK "3 days to take antibiotics · Aug 16 · 6:00 PM" ONCE; 18:00; label=3 days to take antibiotics; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 7 pm for 15 minutes of stretching => OK "15 minutes of stretching · Aug 16 · 7:00 PM" ONCE; 19:00; label=15 minutes of stretching; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm for 15 minutes at 7 pm => OK "15 minutes · Aug 16 · 7:00 PM" ONCE; 19:00; label=15 minutes; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me every day to walk for 30 minutes => ASK What time?
+[21:30] every day at 7 pm walk for 30 minutes => OK "Walk 30 minutes · Daily · 7:00 PM" DAILY; 19:00; label=Walk 30 minutes; everyDays=1; start=2026-08-15; end=FOREVER
+[21:30] set alarm every monday to practice for 20 minutes => ASK What time?
+[21:30] tomorrow at 9 am meditate for 10 minutes => OK "Meditate 10 minutes · Aug 16 · 9:00 AM" ONCE; 09:00; label=Meditate 10 minutes; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm today for 15 minutes => ASK What time?
+[21:30] set alarm tomorrow for 15 minutes => ASK What time?
+[21:30] Set a daily alarm at 7 PM to prepare tomorrow's lunch => OK "Prepare tomorrow's lunch · Daily · 7:00 PM" DAILY; 19:00; label=Prepare tomorrow's lunch; everyDays=1; start=2026-08-15; end=FOREVER
+[21:30] Set a daily alarm to prepare tomorrow's lunch => ASK What time?
+[21:30] Set a daily alarm at 1 PM to do brush => OK "Do brush · Daily · 1:00 PM" DAILY; 13:00; label=Do brush; everyDays=1; start=2026-08-15; end=FOREVER
+[21:30] every day at 9 pm to take medicine => OK "Take medicine · Daily · 9:00 PM" DAILY; 21:00; label=Take medicine; everyDays=1; start=2026-08-15; end=FOREVER
+[21:30] daily at 8 am => OK "Voice alarm · Daily · 8:00 AM" DAILY; 08:00; label=Voice alarm; everyDays=1; start=2026-08-15; end=FOREVER
+[21:30] every other day at 8 pm => OK "Voice alarm · Every 2 days · 8:00 PM" DAILY; 20:00; label=Voice alarm; everyDays=2; start=2026-08-15; end=FOREVER
+[21:30] Set an alarm every other day at 7 PM to water the ferns => OK "Water the ferns · Every 2 days · 7:00 PM" DAILY; 19:00; label=Water the ferns; everyDays=2; start=2026-08-15; end=FOREVER
+[21:30] Set alarm every 3 days at 5 PM to get 300 forms from Sam => OK "Get 300 forms from sam · Every 3 days · 5:00 PM" DAILY; 17:00; label=Get 300 forms from sam; everyDays=3; start=2026-08-15; end=FOREVER
+[21:30] Set an alarm every Monday Wednesday and Friday at 8 AM to exercise => OK "Exercise · Mon Wed Fri · 8:00 AM" WEEKLY; 08:00; label=Exercise; days=[MONDAY, WEDNESDAY, FRIDAY]; everyWeeks=1; end=FOREVER
+[21:30] Remind me to submit timesheet weekdays at 4:30 PM => OK "Submit timesheet · Mon Tue Wed Thu Fri · 4:30 PM" WEEKLY; 16:30; label=Submit timesheet; days=[MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY]; everyWeeks=1; end=FOREVER
+[21:30] every weekend at 9 am => OK "Voice alarm · Sat Sun · 9:00 AM" WEEKLY; 09:00; label=Voice alarm; days=[SATURDAY, SUNDAY]; everyWeeks=1; end=FOREVER
+[21:30] every saturday at 10 am to clean the house => OK "Clean the house · Sat · 10:00 AM" WEEKLY; 10:00; label=Clean the house; days=[SATURDAY]; everyWeeks=1; end=FOREVER
+[21:30] every other monday at 9 am => OK "Voice alarm · Mon · every 2 weeks · 9:00 AM" WEEKLY; 09:00; label=Voice alarm; days=[MONDAY]; everyWeeks=2; end=FOREVER
+[21:30] every sunday at 8 pm to plan the week => OK "Plan the week · Sun · 8:00 PM" WEEKLY; 20:00; label=Plan the week; days=[SUNDAY]; everyWeeks=1; end=FOREVER
+[21:30] Every month on the 1st, 2nd and 3rd at 9 AM to pay rent => OK "Pay rent · Monthly · 1, 2, 3 · 9:00 AM" MONTHLY; 09:00; label=Pay rent; DAY_OF_MONTH; days=[1, 2, 3]; everyMonths=1; end=FOREVER
+[21:30] every month on the 15th at 9 am to pay rent => OK "Pay rent · Monthly · 15 · 9:00 AM" MONTHLY; 09:00; label=Pay rent; DAY_OF_MONTH; days=[15]; everyMonths=1; end=FOREVER
+[21:30] Set an alarm monthly on the 5th, 12th and 29th at 8 PM to check supplies => OK "Check supplies · Monthly · 5, 12, 29 · 8:00 PM" MONTHLY; 20:00; label=Check supplies; DAY_OF_MONTH; days=[5, 12, 29]; everyMonths=1; end=FOREVER
+[21:30] Set an alarm monthly on the last Friday at 6 PM to review budget => OK "Review budget · Monthly · Last Friday · 6:00 PM" MONTHLY; 18:00; label=Review budget; NTH_WEEKDAY; ordinal=-1 FRIDAY; everyMonths=1; end=FOREVER
+[21:30] Set an alarm on the first Monday of every month at 8 AM to submit report => OK "Submit report · Monthly · First Monday · 8:00 AM" MONTHLY; 08:00; label=Submit report; NTH_WEEKDAY; ordinal=1 MONDAY; everyMonths=1; end=FOREVER
+[21:30] Set a monthly alarm at 5 PM to pay monthly bill due on 6th => FAIL Please say which dates of the month
+[21:30] Set alarm 16th and 17th of every month at 8 PM to do something => OK "Do something · Monthly · 16, 17 · 8:00 PM" MONTHLY; 20:00; label=Do something; DAY_OF_MONTH; days=[16, 17]; everyMonths=1; end=FOREVER
+[21:30] Set alarm sixteen and seventeen of every month at 8 PM to do something => OK "Do something · Monthly · 16, 17 · 8:00 PM" MONTHLY; 20:00; label=Do something; DAY_OF_MONTH; days=[16, 17]; everyMonths=1; end=FOREVER
+[21:30] Set alarm sixteenth and seventeenth each month at 8 PM to do something => OK "Do something · Monthly · 16, 17 · 8:00 PM" MONTHLY; 20:00; label=Do something; DAY_OF_MONTH; days=[16, 17]; everyMonths=1; end=FOREVER
+[21:30] Set alarm 3 4 5 of every month at 6 PM to pay Water bill due on 6th => OK "Pay water bill due on 6th · Monthly · 3, 4, 5 · 6:00 PM" MONTHLY; 18:00; label=Pay water bill due on 6th; DAY_OF_MONTH; days=[3, 4, 5]; everyMonths=1; end=FOREVER
+[21:30] Set a daily alarm every month on the 1st at 7 PM to check medicine => FAIL I heard more than one repeat schedule. Please choose one recurrence
+[21:30] Every year on April 9 and 10 at 9 AM to renew the parking permit => OK "Renew the parking permit · Every Apr · 9, 10 · 9:00 AM" YEARLY; 09:00; label=Renew the parking permit; month=APRIL; days=[9, 10]; end=FOREVER
+[21:30] every year on december 25 at 8 am => OK "Voice alarm · Every Dec · 25 · 8:00 AM" YEARLY; 08:00; label=Voice alarm; month=DECEMBER; days=[25]; end=FOREVER
+[21:30] Set alarm today, tomorrow and day after tomorrow to charge car at 11 PM => OK "Charge car · Aug 15–17 · 11:00 PM" SPECIFIC_DATES; 23:00; label=Charge car; dates=[2026-08-15, 2026-08-16, 2026-08-17]; start=2026-08-15; end=FOREVER
+[21:30] Set alarm tomorrow 11:00 a.m. and 6:00 p.m. to get package from Post O => OK "Get package from post o · 2 alarms · Aug 16 · 11:00 AM, 6:00 PM" ONCE; 11:00; label=Get package from post o; dates=[2026-08-16]; start=2026-08-16; end=FOREVER | ONCE; 18:00; label=Get package from post o; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] Set alarm tomorrow at 7 PM or 8 PM to check medicine => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] set alarm at 7 pm and 8 pm => OK "Voice alarm · 2 alarms · Aug 16 · 7:00 PM, 8:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER | ONCE; 20:00; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm Sunday morning 8:15 a.m. for Tailor appointment at 10:00 a.m. => OK "Tailor appointment at 10:00 AM · Aug 16 · 8:15 AM" ONCE; 08:15; label=Tailor appointment at 10:00 AM; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm today 5:00 p.m. and tomorrow 9:00 a.m. to pick up dry cleaning fro => FAIL That time has already passed today
+[21:30] set alarm 6 pm today and 10 am tomorrow to pick up package => FAIL That time has already passed today
+[21:30] set alarm 6 pm and tomorrow 10 am to pick up package => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] set alarm 6 am to leave for the 9 am flight => OK "Leave for the 9:00 AM flight · Aug 16 · 6:00 AM" ONCE; 06:00; label=Leave for the 9:00 AM flight; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm 6 am to leave for the 9 am flight to denver => OK "Leave for the 9:00 AM flight to denver · Aug 16 · 6:00 AM" ONCE; 06:00; label=Leave for the 9:00 AM flight to denver; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 7 pm for medicine or 8 pm => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] set alarm at 7 am for medicine and 8 pm => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm at 7 AM for medicine and again at 8 PM => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm at 7 AM for weekdays and weekends at 9 AM => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm at 7 AM for tailor appointment at 9 AM and set another alarm at noon => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm at 7 AM for medicine at 8 PM too => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm at 7 AM for my first dose at 8 PM for my second dose => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm at 7 AM for medicine at 8 PM, to take the second dose => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] set alarm today 6 pm and tomorrow 10 am to pick up package from locker 24 => FAIL That time has already passed today
+[21:30] set alarm sunday 7:30 am for tailor appointment at 9 am in suite 3 => OK "Tailor appointment at 9:00 AM in suite 3 · Aug 16 · 7:30 AM" ONCE; 07:30; label=Tailor appointment at 9:00 AM in suite 3; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] Set alarm at 7 AM for the tailor appointment at 9 AM every Sunday => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm today 6 PM and tomorrow 10 AM to take medicine every week => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm today 6 PM and tomorrow 10 AM to pick up package and at 11 for lunch => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set an alarm tomorrow and every Friday at 7 PM to check medicine => FAIL I heard both specific dates and a repeating schedule. Please choose one
+[21:30] Set alarm at 8:30 PM to go team meeting repeat every 15 minutes a total of four count => OK "Go team meeting · Every 15 min · 4 occurrences · 8:30 PM" FIXED_INTERVAL; 20:30; label=Go team meeting; everyMinutes=15; start=2026-08-16; end=AFTER_COUNT x4
+[21:30] Set alarm at 8:30 PM to go team meeting repeat 15 minutes total of friday count => OK "Go team meeting · Every 15 min · 4 occurrences · 8:30 PM" FIXED_INTERVAL; 20:30; label=Go team meeting; everyMinutes=15; start=2026-08-16; end=AFTER_COUNT x4
+[21:30] Set alarm Sunday 10:30 AM to go to tailor and repeat every 15 min for 3 times => OK "Go to tailor · Every 15 min · 3 occurrences · 10:30 AM" FIXED_INTERVAL; 10:30; label=Go to tailor; everyMinutes=15; start=2026-08-16; end=AFTER_COUNT x3
+[21:30] Set alarm Sunday 7:30 AM for tailor appointment at 9 AM and repeat every 15 min for 3 times => FAIL I heard more than one alarm time. Please say one time per request
+[21:30] Set alarm every 15 minutes on Friday at 8:30 PM to check medicine => ASK How many times should it ring?
+[21:30] every 10 minutes 6 times starting at 9 pm => OK "Voice alarm · Every 10 min · 6 occurrences · 9:00 PM" FIXED_INTERVAL; 21:00; label=Voice alarm; everyMinutes=10; start=2026-08-16; end=AFTER_COUNT x6
+[21:30] every 30 minutes for 4 times => ASK What time?
+[21:30] repeat every 1 hour 3 times at 8 am => OK "Voice alarm · Every 60 min · 3 occurrences · 8:00 AM" FIXED_INTERVAL; 08:00; label=Voice alarm; everyMinutes=60; start=2026-08-16; end=AFTER_COUNT x3
+[21:30] every 15 minutes => ASK How many times should it ring?
+[21:30] Set alarm in 2 hours repeat every 45 minutes to pick up parcel from locker total 5 times => OK "Pick up parcel from locker · Every 45 min · 5 occurrences · 11:30 PM" FIXED_INTERVAL; 23:30; label=Pick up parcel from locker; everyMinutes=45; start=2026-08-15; end=AFTER_COUNT x5
+[21:30] set alarm after 30 minutes and every 10 minutes 3 times to check oven => OK "Check oven · Every 10 min · 3 occurrences · 10:00 PM" FIXED_INTERVAL; 22:00; label=Check oven; everyMinutes=10; start=2026-08-15; end=AFTER_COUNT x3
+[21:30] Set alarm every other day at 8 PM until September 20th to return Pixel phone => OK "Return pixel phone · Every 2 days · Until Sep 20 · 8:00 PM" DAILY; 20:00; label=Return pixel phone; everyDays=2; start=2026-08-15; end=ON_DATE 2026-09-20
+[21:30] Set alarm every other day till 20th September return Pixel phone => ASK What time?
+[21:30] Set alarm every other day till 20th of September to return Pixel phone => ASK What time?
+[21:30] Set alarm starting February 15th 2027 for 6 days to cancel Magazine Plus me => ASK What time?
+[21:30] Set alarm starting February 15th 2028 at 6 PM to renew subscription => OK "Renew subscription · Feb 15 · 6:00 PM" ONCE; 18:00; label=Renew subscription; dates=[2028-02-15]; start=2028-02-15; end=FOREVER
+[21:30] starting tomorrow for 5 days at 7 am to take antibiotics => OK "Take antibiotics · Aug 16–20 · 7:00 AM" SPECIFIC_DATES; 07:00; label=Take antibiotics; dates=[2026-08-16, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20]; start=2026-08-16; end=FOREVER
+[21:30] every day at 9 pm until october 30th => OK "Voice alarm · Daily · Until Oct 30 · 9:00 PM" DAILY; 21:00; label=Voice alarm; everyDays=1; start=2026-08-15; end=ON_DATE 2026-10-30
+[21:30] remind me in six hours to add milk in google keeps list => OK "Add milk in google keeps list · In 6 hours" COUNTDOWN; 21:30; label=Add milk in google keeps list; countdown=360; end=FOREVER
+[21:30] set alarm in twenty five minutes => OK "Voice alarm · In 25 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=25; end=FOREVER
+[21:30] set alarm in twenty-five minutes to check the oven => OK "Check the oven · In 25 minutes" COUNTDOWN; 21:30; label=Check the oven; countdown=25; end=FOREVER
+[21:30] remind me in ninety minutes to call mom => OK "Call mom · In 90 minutes" COUNTDOWN; 21:30; label=Call mom; countdown=90; end=FOREVER
+[21:30] set alarm in a hundred and twenty minutes => OK "Voice alarm · In 2 hours" COUNTDOWN; 21:30; label=Voice alarm; countdown=120; end=FOREVER
+[21:30] set alarm for two hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 21:30; label=Move the car; countdown=120; end=FOREVER
+[21:30] alarm after three hours => OK "Voice alarm · In 3 hours" COUNTDOWN; 21:30; label=Voice alarm; countdown=180; end=FOREVER
+[21:30] remind me in an hour and a half to stretch => OK "Stretch · In 90 minutes" COUNTDOWN; 21:30; label=Stretch; countdown=90; end=FOREVER
+[21:30] set alarm in one and a half hours => OK "Voice alarm · In 90 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=90; end=FOREVER
+[21:30] set alarm in 2 and a half hours => OK "Voice alarm · In 150 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=150; end=FOREVER
+[21:30] set alarm in two hours and thirty minutes to check the laundry => OK "Check the laundry · In 150 minutes" COUNTDOWN; 21:30; label=Check the laundry; countdown=150; end=FOREVER
+[21:30] set alarm in an hour and fifteen minutes => OK "Voice alarm · In 75 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=75; end=FOREVER
+[21:30] set alarm in 1 hour 30 minutes => OK "Voice alarm · In 90 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=90; end=FOREVER
+[21:30] set alarm in 1.5 hours => OK "Voice alarm · In 90 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=90; end=FOREVER
+[21:30] set alarm in a couple of hours to move the car => OK "Move the car · In 2 hours" COUNTDOWN; 21:30; label=Move the car; countdown=120; end=FOREVER
+[21:30] set alarm in a quarter of an hour => OK "Voice alarm · In 15 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=15; end=FOREVER
+[21:30] set alarm in three quarters of an hour => OK "Voice alarm · In 45 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=45; end=FOREVER
+[21:30] set alarm in a half hour => OK "Voice alarm · In 30 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=30; end=FOREVER
+[21:30] remind me in a minute to check the door => OK "Check the door · In 1 minute" COUNTDOWN; 21:30; label=Check the door; countdown=1; end=FOREVER
+[21:30] set a fifteen minute timer => OK "Voice alarm · In 15 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=15; end=FOREVER
+[21:30] take a twenty minute nap => OK "Nap · In 20 minutes" COUNTDOWN; 21:30; label=Nap; countdown=20; end=FOREVER
+[21:30] set alarm ten minutes from now => OK "Voice alarm · In 10 minutes" COUNTDOWN; 21:30; label=Voice alarm; countdown=10; end=FOREVER
+[21:30] set alarm twenty minutes => FAIL Say “in 15 minutes” for a countdown, or say a time like 7:30 PM
+[21:30] set alarm in thirty hours => FAIL Please use a countdown from 1 minute to 24 hours
+[21:30] every two hours for three times at 8 am => OK "Voice alarm · Every 120 min · 3 occurrences · 8:00 AM" FIXED_INTERVAL; 08:00; label=Voice alarm; everyMinutes=120; start=2026-08-16; end=AFTER_COUNT x3
+[21:30] every hour and a half for 4 times => ASK What time?
+[21:30] set alarm at seven pm to check medicine => OK "Check medicine · Aug 16 · 7:00 PM" ONCE; 19:00; label=Check medicine; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven thirty pm => OK "Voice alarm · Aug 16 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven oh five a.m. => OK "Voice alarm · Aug 16 · 7:05 AM" ONCE; 07:05; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 7 30 pm to call mom => OK "Call mom · Aug 16 · 7:30 PM" ONCE; 19:30; label=Call mom; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 730 pm => OK "Voice alarm · Aug 16 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 7.30 pm => OK "Voice alarm · Aug 16 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven o'clock pm => OK "Voice alarm · Aug 16 · 7:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven in the morning to take pills => OK "Take pills · Aug 16 · 7:00 AM" ONCE; 07:00; label=Take pills; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm for 6:30 in the evening => OK "Voice alarm · Aug 16 · 6:30 PM" ONCE; 18:30; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven to take pills => ASK 7 AM or PM?
+[21:30] set alarm at seven thirty tomorrow => ASK 7:30 AM or PM?
+[21:30] set alarm june 14 10 pm to pay rent => OK "Pay rent · Jun 14 · 10:00 PM" ONCE; 22:00; label=Pay rent; dates=[2027-06-14]; start=2027-06-14; end=FOREVER
+[21:30] remind me at 8 am to take two in the morning => OK "Take two in the morning · Aug 16 · 8:00 AM" ONCE; 08:00; label=Take two in the morning; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me to eat at five guys => ASK 5 AM or PM?
+[21:30] Uber 18th 19th 20th 21st for cloud reset => ASK What time?
+[21:30] set alarm 18th 19th 20th 21st at 9 am for claude reset => OK "Claude reset · Aug 18–21 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Claude reset; dates=[2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21]; start=2026-08-18; end=FOREVER
+[21:30] set alarm on the 18th at 9 am for claude reset => OK "Claude reset · Aug 18 · 9:00 AM" ONCE; 09:00; label=Claude reset; dates=[2026-08-18]; start=2026-08-18; end=FOREVER
+[21:30] set alarm on the 5th at 9 am => OK "Voice alarm · Sep 5 · 9:00 AM" ONCE; 09:00; label=Voice alarm; dates=[2026-09-05]; start=2026-09-05; end=FOREVER
+[21:30] set alarm on the 31st and the 2nd at 9 am to pay rent => OK "Pay rent · Aug 31, Sep 2 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Pay rent; dates=[2026-08-31, 2026-09-02]; start=2026-08-31; end=FOREVER
+[21:30] set alarm on the eighteenth at 9 am => OK "Voice alarm · Aug 18 · 9:00 AM" ONCE; 09:00; label=Voice alarm; dates=[2026-08-18]; start=2026-08-18; end=FOREVER
+[21:30] set alarm at 9 am first aid class => OK "First aid class · Aug 16 · 9:00 AM" ONCE; 09:00; label=First aid class; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 7 pm for 20th century film night => OK "20th century film night · Aug 16 · 7:00 PM" ONCE; 19:00; label=20th century film night; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at 9 am on the second floor => OK "The second floor · Aug 16 · 9:00 AM" ONCE; 09:00; label=The second floor; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] Uber 18th 19th 20th 21st for cloud reset + [9 am] => OK "Cloud reset · Aug 18–21 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Cloud reset; dates=[2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21]; start=2026-08-18; end=FOREVER
+[21:30] Uber 18th 19th 20th 21st for cloud reset + [nine] => ASK 9 AM or PM?
+[21:30] Uber 18th 19th 20th 21st for cloud reset + [nine, in the morning] => OK "Cloud reset · Aug 18–21 · 9:00 AM" SPECIFIC_DATES; 09:00; label=Cloud reset; dates=[2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21]; start=2026-08-18; end=FOREVER
+[21:30] Uber 18th 19th 20th 21st for cloud reset + [in 20 minutes] => ASK What clock time, like 9 AM?
+[21:30] set alarm October 18th 19th 20th 21st for claude reset + [7:30 p.m.] => OK "Claude reset · Oct 18–21 · 7:30 PM" SPECIFIC_DATES; 19:30; label=Claude reset; dates=[2026-10-18, 2026-10-19, 2026-10-20, 2026-10-21]; start=2026-10-18; end=FOREVER
+[21:30] remind me to stretch + [now] => OK "Stretch · Aug 15 · 9:31 PM · request time" ONCE; 21:31; label=Stretch; dates=[2026-08-15]; start=2026-08-15; end=FOREVER
+[21:30] remind me to stretch + [20 minutes] => OK "Stretch · In 20 minutes" COUNTDOWN; 21:30; label=Stretch; countdown=20; end=FOREVER
+[21:30] remind me to stretch + [in an hour and a half] => OK "Stretch · In 90 minutes" COUNTDOWN; 21:30; label=Stretch; countdown=90; end=FOREVER
+[21:30] remind me to stretch + [seven thirty tonight] => OK "Stretch · Aug 16 · 7:30 PM" ONCE; 19:30; label=Stretch; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me to stretch + [at 6] => ASK 6 AM or PM?
+[21:30] remind me to stretch + [at 6, evening] => OK "Stretch · Aug 16 · 6:00 PM" ONCE; 18:00; label=Stretch; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me to stretch + [banana] => ASK What time, like 9 AM?
+[21:30] remind me to stretch + [1530] => OK "Stretch · Aug 16 · 3:30 PM" ONCE; 15:30; label=Stretch; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me to stretch + [noon] => OK "Stretch · Aug 16 · 12:00 PM" ONCE; 12:00; label=Stretch; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me to stretch + [30 hours] => ASK Please use 1 minute to 24 hours. What time?
+[21:30] set alarm at seven to take pills + [pm] => OK "Take pills · Aug 16 · 7:00 PM" ONCE; 19:00; label=Take pills; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven to take pills + [in the morning] => OK "Take pills · Aug 16 · 7:00 AM" ONCE; 07:00; label=Take pills; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven to take pills + [7 pm] => OK "Take pills · Aug 16 · 7:00 PM" ONCE; 19:00; label=Take pills; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven to take pills + [what] => ASK 7 AM or PM?
+[21:30] set alarm at 7:30 tomorrow + [evening] => OK "Voice alarm · Aug 16 · 7:30 PM" ONCE; 19:30; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me every day to walk + [in 20 minutes] => ASK What clock time, like 9 AM?
+[21:30] remind me every day to walk + [6 am] => OK "Walk · Daily · 6:00 AM" DAILY; 06:00; label=Walk; everyDays=1; start=2026-08-15; end=FOREVER
+[21:30] set alarm tomorrow for claude reset + [9, a.m.] => OK "Claude reset · Aug 16 · 9:00 AM" ONCE; 09:00; label=Claude reset; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm + [7 pm] => OK "Voice alarm · Aug 16 · 7:00 PM" ONCE; 19:00; label=Voice alarm; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me to stretch + [banana, nine] => ASK 9 AM or PM?
+[21:30] remind me to stretch + [banana, nine, p.m.] => OK "Stretch · Aug 16 · 9:00 PM" ONCE; 21:00; label=Stretch; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] remind me to stretch + [banana, 7 pm] => OK "Stretch · Aug 16 · 7:00 PM" ONCE; 19:00; label=Stretch; dates=[2026-08-16]; start=2026-08-16; end=FOREVER
+[21:30] set alarm at seven to take pills + [what, evening] => OK "Take pills · Aug 16 · 7:00 PM" ONCE; 19:00; label=Take pills; dates=[2026-08-16]; start=2026-08-16; end=FOREVER

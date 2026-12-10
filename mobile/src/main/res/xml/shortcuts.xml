@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="speak_alarm"
+        android:enabled="true"
+        android:icon="@drawable/ic_voice_alarm_shortcut"
+        android:shortcutShortLabel="@string/voice_shortcut_short_label"
+        android:shortcutLongLabel="@string/voice_shortcut_long_label"
+        android:shortcutDisabledMessage="@string/voice_shortcut_disabled_message">
+        <intent
+            android:action="com.rohitvarma.ringwise.action.SPEAK_ALARM"
+            android:targetClass="com.rohitvarma.ringwise.mobile.PhoneVoiceCaptureActivity"
+            android:targetPackage="com.rohitvarma.ringwise" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="type_alarm"
+        android:enabled="true"
+        android:icon="@drawable/ic_type_alarm_shortcut"
+        android:shortcutShortLabel="@string/type_shortcut_short_label"
+        android:shortcutLongLabel="@string/type_shortcut_long_label"
+        android:shortcutDisabledMessage="@string/voice_shortcut_disabled_message">
+        <intent
+            android:action="com.rohitvarma.ringwise.action.TYPE_ALARM"
+            android:targetClass="com.rohitvarma.ringwise.mobile.PhoneVoiceCaptureActivity"
+            android:targetPackage="com.rohitvarma.ringwise" />
+    </shortcut>
+</shortcuts>

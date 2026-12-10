@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One later alarm on Timeline: its time then its name, beside its dot on the rail. As everywhere,
+     tapping the time opens the alarm and tapping the rest brings it up. The renderer sets the
+     height. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_timeline_row"
+    android:layout_width="match_parent"
+    android:layout_height="22dp">
+
+    <LinearLayout
+        android:id="@+id/widget_timeline_row_content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="44dp"
+        android:paddingRight="14dp">
+
+        <LinearLayout
+            android:id="@+id/widget_timeline_row_time_area"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingRight="8dp">
+
+            <TextView
+                android:id="@+id/widget_timeline_row_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/space_grotesk"
+                android:fontFeatureSettings="tnum"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#F2FFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/widget_timeline_row_am_pm"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:fontFamily="google-sans-medium"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#A6FFFFFF"
+                android:textSize="8sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/widget_timeline_row_label"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="none"
+            android:fadingEdgeLength="20dp"
+            android:fontFamily="google-sans-medium"
+            android:requiresFadingEdge="horizontal"
+            android:singleLine="true"
+            android:textColor="#D1FFFFFF"
+            android:textSize="11.5sp" />
+    </LinearLayout>
+</FrameLayout>

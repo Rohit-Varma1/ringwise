@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A ProgressBar sweeps this drawable's level over a minute, which carries the comet once round the ring. -->
+<rotate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/widget_motion_comet_vector" android:fromDegrees="0" android:pivotX="50%" android:pivotY="50%" android:toDegrees="360" />

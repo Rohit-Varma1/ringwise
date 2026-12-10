@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Undo cue, Heartbeat: the whole chip thumps twice, then rests. The flipper has one child, so
+     each flip replays the thump on it; the first thump stands in for the arrow's pop-in. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_heart"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:animateFirstView="true"
+        android:autoStart="true"
+        android:clipChildren="false"
+        android:flipInterval="1250"
+        android:inAnimation="@anim/widget_undo_heart">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/widget_undo_fill"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@null"
+                android:scaleType="fitXY"
+                android:src="@drawable/bg_widget_undo_fill" />
+
+            <ImageView
+                android:id="@+id/widget_undo_arrow"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:layout_gravity="center"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_widget_undo" />
+        </FrameLayout>
+    </ViewFlipper>
+</FrameLayout>

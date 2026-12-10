@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Undo cue, Timer: a ring round the chip drains as the time to undo runs out. A widget cannot
+     draw a moving arc, so the flipper steps through twelve rings, each a twelfth shorter; the
+     renderer sets each ring's level, how long a step lasts, and which ring to start on, so a
+     redraw mid-way picks up where the time really is. The empty frames after the last ring keep
+     the circle empty if the page is slow to drop the cue, instead of wrapping to a full ring. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false">
+
+    <ImageView
+        android:id="@+id/widget_undo_fill"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/bg_widget_undo_fill" />
+
+    <ImageView
+        android:id="@+id/widget_undo_timer_track"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:alpha="0.22"
+        android:contentDescription="@null"
+        android:src="@drawable/bg_widget_undo_timer_track" />
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_timer"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_gravity="center"
+        android:autoStart="true"
+        android:flipInterval="200">
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_0"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_3"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_4"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_5"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_6"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_7"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_8"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_9"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_10"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:id="@+id/widget_undo_timer_11"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:rotation="-90"
+            android:src="@drawable/bg_widget_undo_timer_ring" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null" />
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null" />
+    </ViewFlipper>
+
+    <ViewFlipper
+        android:id="@+id/widget_undo_arrow_pop"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_gravity="center"
+        android:animateFirstView="true"
+        android:inAnimation="@anim/widget_check_pop">
+
+        <ImageView
+            android:id="@+id/widget_undo_arrow"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_widget_undo" />
+    </ViewFlipper>
+</FrameLayout>
